@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Built-in Functions | AUXLAB Help</title>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-title" href="../index.html">AUXLAB Help</a>
+      <nav class="site-links">
+        <a href="../toc.html">TOC</a>
+      </nav>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar__inner">
+        <h1>AUXLAB Help TOC</h1>
+<h2>Introduction</h2>
+<ul>
+<li><a href="../topics/introduction.html">Introduction</a></li>
+<li><a href="../topics/credits.html">Credits</a></li>
+</ul>
+<h2>Getting Started</h2>
+<ul>
+<li><a href="../topics/syntax-basics.html">Syntax Basics</a></li>
+<li><a href="../topics/vectors.html">Vectors</a></li>
+<li><a href="../topics/matrices.html">Matrices</a></li>
+</ul>
+<h2>Data Types</h2>
+<ul>
+<li><a href="../topics/data-types.html">Data Types</a></li>
+<li><a href="../topics/time-sequence.html">Time Sequence</a></li>
+</ul>
+<h2>Operators</h2>
+<ul>
+<li><a href="../topics/operators.html">Operators Overview</a></li>
+<li><a href="../operators/catalog.html">Operator Catalog</a></li>
+</ul>
+<h2>Compound Operators</h2>
+<ul>
+<li><a href="../topics/compound-operators.html">Compound Operators Overview</a></li>
+<li><a href="../operators/compound-operator-catalog.html">Compound Operator Catalog</a></li>
+</ul>
+<h2>Loops and Conditionals</h2>
+<ul>
+<li><a href="../topics/loops-and-conditionals.html">Loops and Conditionals</a></li>
+<li><a href="../control-flow/if.html">if</a></li>
+<li><a href="../control-flow/for.html">for</a></li>
+<li><a href="../control-flow/while.html">while</a></li>
+<li><a href="../control-flow/switch.html">switch</a></li>
+<li><a href="../control-flow/break.html">break</a></li>
+<li><a href="../control-flow/continue.html">continue</a></li>
+</ul>
+<h2>Function Categories</h2>
+<ul>
+<li><a href="../categories/signal-vector-generation.html">Signal/Vector Generation</a></li>
+<li><a href="../categories/modification-of-signal-vector.html">Modification of Signal/Vector</a></li>
+<li><a href="../categories/computation-functions.html">Computation Functions</a></li>
+<li><a href="../categories/math-functions.html">Math Functions</a></li>
+<li><a href="../categories/time-sequence-functions.html">Time-Sequence Functions</a></li>
+<li><a href="../categories/audio-playback-functions.html">Audio Playback Functions</a></li>
+<li><a href="../categories/graphic-functions.html">Graphic Functions</a></li>
+<li><a href="../categories/logical-functions.html">Logical Functions</a></li>
+<li><a href="../categories/file-handling-functions.html">File Handling Functions</a></li>
+<li><a href="../categories/miscellaneous-functions.html">Miscellaneous Functions</a></li>
+</ul>
+<h2>User-Defined Functions (UDFs)</h2>
+<ul>
+<li><a href="../topics/what-is-udf.html">What Is UDF</a></li>
+<li><a href="../topics/udf-debug-window.html">Debugging UDFs</a></li>
+</ul>
+<h2>Other Topics</h2>
+<ul>
+<li><a href="../topics/pseudo-variables.html">Pseudo Variables</a></li>
+<li><a href="../topics/graphics.html">Graphics and Handles</a></li>
+<li><a href="../topics/recording-callbacks.html">Recording Callbacks</a></li>
+</ul>
+<h2>Built-in Functions</h2>
+<ul>
+<li><a href="index.html">Built-in Functions</a></li>
+</ul>
+
+      </div>
+    </aside>
+    <main class="content">
+      
+      <h1>Built-in Functions</h1>
+<p>This section is the canonical built-in function reference. Pages are migrated primarily from legacy help content and checked against the current <code>aux_engine</code> registry.</p>
+<h2>Identifier-based Built-ins</h2>
+<ul>
+<li><a href="_max.html">_max</a></li>
+<li><a href="_mean.html">_mean</a></li>
+<li><a href="_min.html">_min</a></li>
+<li><a href="_stdev.html">_stdev</a></li>
+<li><a href="_sum.html">_sum</a></li>
+<li><a href="and.html">and</a></li>
+<li><a href="atleast.html">atleast</a></li>
+<li><a href="atmost.html">atmost</a></li>
+<li><a href="audio.html">audio</a></li>
+<li><a href="axes.html">axes</a></li>
+<li><a href="begint.html">begint</a></li>
+<li><a href="blackman.html">blackman</a></li>
+<li><a href="bpf.html">bpf</a></li>
+<li><a href="bps.html">bps</a></li>
+<li><a href="cell.html">cell</a></li>
+<li><a href="clear.html">clear</a></li>
+<li><a href="conv.html">conv</a></li>
+<li><a href="cumsum.html">cumsum</a></li>
+<li><a href="dc.html">dc</a></li>
+<li><a href="delete.html">delete</a></li>
+<li><a href="diff.html">diff</a></li>
+<li><a href="dir.html">dir</a></li>
+<li><a href="dur.html">dur</a></li>
+<li><a href="endt.html">endt</a></li>
+<li><a href="envlope.html">envlope</a></li>
+<li><a href="erase.html">erase</a></li>
+<li><a href="error.html">error</a></li>
+<li><a href="eval.html">eval</a></li>
+<li><a href="face.html">face</a></li>
+<li><a href="fclose.html">fclose</a></li>
+<li><a href="fft.html">fft</a></li>
+<li><a href="fget.html">fget</a></li>
+<li><a href="figure.html">figure</a></li>
+<li><a href="file.html">file</a></li>
+<li><a href="filepointer.html">filepointer</a></li>
+<li><a href="filt.html">filt</a></li>
+<li><a href="filtfilt.html">filtfilt</a></li>
+<li><a href="fopen.html">fopen</a></li>
+<li><a href="fprintf.html">fprintf</a></li>
+<li><a href="fread.html">fread</a></li>
+<li><a href="fwrite.html">fwrite</a></li>
+<li><a href="getfs.html">getfs</a></li>
+<li><a href="gnoise.html">gnoise</a></li>
+<li><a href="group.html">group</a></li>
+<li><a href="hamming.html">hamming</a></li>
+<li><a href="hann.html">hann</a></li>
+<li><a href="hilbert.html">hilbert</a></li>
+<li><a href="hpf.html">hpf</a></li>
+<li><a href="ifft.html">ifft</a></li>
+<li><a href="include.html">include</a></li>
+<li><a href="irand.html">irand</a></li>
+<li><a href="isaudio.html">isaudio</a></li>
+<li><a href="isbool.html">isbool</a></li>
+<li><a href="iscell.html">iscell</a></li>
+<li><a href="isclass.html">isclass</a></li>
+<li><a href="isempty.html">isempty</a></li>
+<li><a href="ismember.html">ismember</a></li>
+<li><a href="issame.html">issame</a></li>
+<li><a href="isstereo.html">isstereo</a></li>
+<li><a href="isstring.html">isstring</a></li>
+<li><a href="istseq.html">istseq</a></li>
+<li><a href="isvector.html">isvector</a></li>
+<li><a href="json.html">json</a></li>
+<li><a href="left.html">left</a></li>
+<li><a href="length.html">length</a></li>
+<li><a href="line.html">line</a></li>
+<li><a href="lpf.html">lpf</a></li>
+<li><a href="matrix.html">matrix</a></li>
+<li><a href="max.html">max</a></li>
+<li><a href="mean.html">mean</a></li>
+<li><a href="members.html">members</a></li>
+<li><a href="min.html">min</a></li>
+<li><a href="mod.html">mod</a></li>
+<li><a href="noise.html">noise</a></li>
+<li><a href="ones.html">ones</a></li>
+<li><a href="or.html">or</a></li>
+<li><a href="otype.html">otype</a></li>
+<li><a href="pause.html">pause</a></li>
+<li><a href="pitchscale.html">pitchscale</a></li>
+<li><a href="play.html">play</a></li>
+<li><a href="plot.html">plot</a></li>
+<li><a href="pow.html">pow</a></li>
+<li><a href="printf.html">printf</a></li>
+<li><a href="ramp.html">ramp</a></li>
+<li><a href="rand.html">rand</a></li>
+<li><a href="randperm.html">randperm</a></li>
+<li><a href="record.html">record</a></li>
+<li><a href="rend.html">rend</a></li>
+<li><a href="repaint.html">repaint</a></li>
+<li><a href="resample.html">resample</a></li>
+<li><a href="respeed.html">respeed</a></li>
+<li><a href="resume.html">resume</a></li>
+<li><a href="right.html">right</a></li>
+<li><a href="rms.html">rms</a></li>
+<li><a href="rmsall.html">rmsall</a></li>
+<li><a href="sam.html">sam</a></li>
+<li><a href="setnextchan.html">setnextchan</a></li>
+<li><a href="silence.html">silence</a></li>
+<li><a href="size.html">size</a></li>
+<li><a href="sort.html">sort</a></li>
+<li><a href="sprintf.html">sprintf</a></li>
+<li><a href="squeeze.html">squeeze</a></li>
+<li><a href="stdev.html">stdev</a></li>
+<li><a href="stop.html">stop</a></li>
+<li><a href="str2num.html">str2num</a></li>
+<li><a href="sum.html">sum</a></li>
+<li><a href="test.html">test</a></li>
+<li><a href="text.html">text</a></li>
+<li><a href="tic.html">tic</a></li>
+<li><a href="timestretch.html">timestretch</a></li>
+<li><a href="toc.html">toc</a></li>
+<li><a href="tone.html">tone</a></li>
+<li><a href="tsq_gettimes.html">tsq_gettimes</a></li>
+<li><a href="tsq_getvalues.html">tsq_getvalues</a></li>
+<li><a href="tsq_isrel.html">tsq_isrel</a></li>
+<li><a href="tsq_settimes.html">tsq_settimes</a></li>
+<li><a href="tsq_setvalues.html">tsq_setvalues</a></li>
+<li><a href="ungroup.html">ungroup</a></li>
+<li><a href="vector.html">vector</a></li>
+<li><a href="warning.html">warning</a></li>
+<li><a href="wave.html">wave</a></li>
+<li><a href="wavwrite.html">wavwrite</a></li>
+<li><a href="write.html">write</a></li>
+<li><a href="zeros.html">zeros</a></li>
+</ul>
+<h2>Review Files</h2>
+<ul>
+<li><a href="migration-mismatches.html">Migration Mismatches</a></li>
+</ul>
+<h2>Notes</h2>
+<ul>
+<li>Non-identifier built-ins such as <code>^</code>, <code>%</code>, and <code>:</code> are not listed here yet; this index covers identifier-style names only.</li>
+<li>Pseudo variables are documented separately under <a href="../topics/pseudo-variables.html">Pseudo Variables</a>.</li>
+</ul>
+
+    </main>
+  </div>
+</body>
+</html>

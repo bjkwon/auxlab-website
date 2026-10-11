@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vectors | AUXLAB Help</title>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-title" href="../index.html">AUXLAB Help</a>
+      <nav class="site-links">
+        <a href="../toc.html">TOC</a>
+      </nav>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar__inner">
+        <h1>AUXLAB Help TOC</h1>
+<h2>Introduction</h2>
+<ul>
+<li><a href="introduction.html">Introduction</a></li>
+<li><a href="credits.html">Credits</a></li>
+</ul>
+<h2>Getting Started</h2>
+<ul>
+<li><a href="syntax-basics.html">Syntax Basics</a></li>
+<li><a href="vectors.html">Vectors</a></li>
+<li><a href="matrices.html">Matrices</a></li>
+</ul>
+<h2>Data Types</h2>
+<ul>
+<li><a href="data-types.html">Data Types</a></li>
+<li><a href="time-sequence.html">Time Sequence</a></li>
+</ul>
+<h2>Operators</h2>
+<ul>
+<li><a href="operators.html">Operators Overview</a></li>
+<li><a href="../operators/catalog.html">Operator Catalog</a></li>
+</ul>
+<h2>Compound Operators</h2>
+<ul>
+<li><a href="compound-operators.html">Compound Operators Overview</a></li>
+<li><a href="../operators/compound-operator-catalog.html">Compound Operator Catalog</a></li>
+</ul>
+<h2>Loops and Conditionals</h2>
+<ul>
+<li><a href="loops-and-conditionals.html">Loops and Conditionals</a></li>
+<li><a href="../control-flow/if.html">if</a></li>
+<li><a href="../control-flow/for.html">for</a></li>
+<li><a href="../control-flow/while.html">while</a></li>
+<li><a href="../control-flow/switch.html">switch</a></li>
+<li><a href="../control-flow/break.html">break</a></li>
+<li><a href="../control-flow/continue.html">continue</a></li>
+</ul>
+<h2>Function Categories</h2>
+<ul>
+<li><a href="../categories/signal-vector-generation.html">Signal/Vector Generation</a></li>
+<li><a href="../categories/modification-of-signal-vector.html">Modification of Signal/Vector</a></li>
+<li><a href="../categories/computation-functions.html">Computation Functions</a></li>
+<li><a href="../categories/math-functions.html">Math Functions</a></li>
+<li><a href="../categories/time-sequence-functions.html">Time-Sequence Functions</a></li>
+<li><a href="../categories/audio-playback-functions.html">Audio Playback Functions</a></li>
+<li><a href="../categories/graphic-functions.html">Graphic Functions</a></li>
+<li><a href="../categories/logical-functions.html">Logical Functions</a></li>
+<li><a href="../categories/file-handling-functions.html">File Handling Functions</a></li>
+<li><a href="../categories/miscellaneous-functions.html">Miscellaneous Functions</a></li>
+</ul>
+<h2>User-Defined Functions (UDFs)</h2>
+<ul>
+<li><a href="what-is-udf.html">What Is UDF</a></li>
+<li><a href="udf-debug-window.html">Debugging UDFs</a></li>
+</ul>
+<h2>Other Topics</h2>
+<ul>
+<li><a href="pseudo-variables.html">Pseudo Variables</a></li>
+<li><a href="graphics.html">Graphics and Handles</a></li>
+<li><a href="recording-callbacks.html">Recording Callbacks</a></li>
+</ul>
+<h2>Built-in Functions</h2>
+<ul>
+<li><a href="../functions/index.html">Built-in Functions</a></li>
+</ul>
+
+      </div>
+    </aside>
+    <main class="content">
+      
+      <h1>Vectors</h1>
+<p>Vectors in AUXLAB behave much like vectors in MATLAB-style numerical environments, but the language also keeps the syntax consistent with audio-oriented operations.</p>
+<h2>Indexing</h2>
+<ul>
+<li>The colon operator <code>:</code> can be used to represent consecutive indices.</li>
+</ul>
+<pre><code class="language-text">AUX&gt; x(20:25)
+x(20:25) = 81 80 79 78 77 76
+</code></pre>
+<ul>
+<li>Any vector can also be used as an index into a vector.</li>
+</ul>
+<pre><code class="language-text">AUX&gt; x([2 5 10:13])
+x([2 5 10:13]) = 99 96 91 90 89 88
+</code></pre>
+<ul>
+<li>The reserved word <code>end</code>, if used inside indexing parentheses, denotes the last index in the array.</li>
+</ul>
+<pre><code class="language-text">AUX&gt; x(end-1:end) // here end means 100, because the length of x is 100
+x(end-1:end) = 2 1
+</code></pre>
+<h2>Vector Arithmetic</h2>
+<ul>
+<li>A vector plus a scalar means the scalar is added to all elements.</li>
+</ul>
+<pre><code class="language-text">AUX&gt; 10 + [1 2 3]
+ans = 11 12 13
+</code></pre>
+<ul>
+<li>A vector plus another vector produces a vector of element-wise addition where both operands are available. The output follows the longer operand.</li>
+</ul>
+<pre><code class="language-text">AUX&gt; [1 2 3] + [1 2 3 4 5]
+ans = 2 4 6 4 5
+</code></pre>
+<h2>Assignment And Replacement</h2>
+<ul>
+<li>Existing elements can be modified by assignment.</li>
+</ul>
+<pre><code class="language-text">AUX&gt; x(9)=0
+x = 100 99 98 97 96 95 94 93 0 91 ... (length = 100)
+AUX&gt; x(1:3)=[29 8 -1]
+x = 29 8 -1 97 96 95 94 93 0 91 ... (length = 100)
+</code></pre>
+<ul>
+<li>For consecutive indexing, the number of elements on the left and right side do not need to match. This means “replace the selected region with the new values.”</li>
+</ul>
+<pre><code class="language-text">AUX&gt; x(1:4)=[55 56]
+x = 55 56 96 95 94 93 0 91 90 89 ... (length = 98)
+</code></pre>
+<ul>
+<li>For non-contiguous indexing, both sides must match in element count.</li>
+</ul>
+<pre><code class="language-text">AUX&gt; x([1 3 4])=[55 56]
+(ERROR MESSAGE!!!)
+AUX&gt; x([1 3 4])=[-1 -2 -3]
+x = -1 -2 96 -3 94 93 0 91 90 89 ... (length = 98)
+</code></pre>
+<ul>
+<li>As an exception, a scalar on the right-hand side can be repeated for multiple target indices.</li>
+</ul>
+<pre><code class="language-text">AUX&gt; x(1:3)=0
+x = 0 0 0 -3 94 93 0 91 90 89 ... (length = 98)
+AUX&gt; x([1:3 8 10])=-1
+x = -1 -1 -1 -3 94 93 0 -1 90 -1 ... (length = 98)
+</code></pre>
+<h2>Compound Assignment</h2>
+<p>When a compound operator is used (<code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, or <code>%=</code>), the affected left-hand-side elements are updated according to the indexing selection.</p>
+<pre><code class="language-text">AUX&gt; x([1:3 8 10])+=1
+x = 0 0 0 -3 94 93 0 0 90 0 ... (length = 98)
+</code></pre>
+<h2>Conditional Indexing</h2>
+<ul>
+<li>If a conditional statement is present inside the parentheses, indexing follows only where the condition is true.</li>
+</ul>
+<pre><code class="language-text">AUX&gt; x=(0:100).sqrt
+x = 0 1 1.414 1.732 2 2.236 2.449 2.645 2.828 3 ... (length = 100)
+AUX&gt; x(x&gt;3 &amp;&amp; x&lt;4)
+ans = 3.162 3.317 3.464 3.606 3.742 3.873
+</code></pre>
+<ul>
+<li>Assignments with conditional indexing can be handy.</li>
+</ul>
+<pre><code class="language-text">AUX&gt; x=1:100
+x = 1 2 3 4 5 6 7 8 9 10 ... (length = 100)
+AUX&gt; x(x%2==0)=99
+x = 1 99 3 99 5 99 7 99 9 99 ... (length = 100)
+</code></pre>
+<ul>
+<li>Compound assignments with conditional indexing can be even more concise.</li>
+</ul>
+<pre><code class="language-text">AUX&gt; x=1:100
+x = 1 2 3 4 5 6 7 8 9 10 ... (length = 100)
+AUX&gt; x(x%2==0)*=10
+x = 1 20 3 40 5 60 7 80 9 100 ... (length = 100)
+</code></pre>
+<p>Current source basis:</p>
+<ul>
+<li><code>vectors.html</code></li>
+</ul>
+
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>plot | AUXLAB Help</title>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-title" href="../index.html">AUXLAB Help</a>
+      <nav class="site-links">
+        <a href="../toc.html">TOC</a>
+      </nav>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar__inner">
+        <h1>AUXLAB Help TOC</h1>
+<h2>Introduction</h2>
+<ul>
+<li><a href="../topics/introduction.html">Introduction</a></li>
+<li><a href="../topics/credits.html">Credits</a></li>
+</ul>
+<h2>Getting Started</h2>
+<ul>
+<li><a href="../topics/syntax-basics.html">Syntax Basics</a></li>
+<li><a href="../topics/vectors.html">Vectors</a></li>
+<li><a href="../topics/matrices.html">Matrices</a></li>
+</ul>
+<h2>Data Types</h2>
+<ul>
+<li><a href="../topics/data-types.html">Data Types</a></li>
+<li><a href="../topics/time-sequence.html">Time Sequence</a></li>
+</ul>
+<h2>Operators</h2>
+<ul>
+<li><a href="../topics/operators.html">Operators Overview</a></li>
+<li><a href="../operators/catalog.html">Operator Catalog</a></li>
+</ul>
+<h2>Compound Operators</h2>
+<ul>
+<li><a href="../topics/compound-operators.html">Compound Operators Overview</a></li>
+<li><a href="../operators/compound-operator-catalog.html">Compound Operator Catalog</a></li>
+</ul>
+<h2>Loops and Conditionals</h2>
+<ul>
+<li><a href="../topics/loops-and-conditionals.html">Loops and Conditionals</a></li>
+<li><a href="../control-flow/if.html">if</a></li>
+<li><a href="../control-flow/for.html">for</a></li>
+<li><a href="../control-flow/while.html">while</a></li>
+<li><a href="../control-flow/switch.html">switch</a></li>
+<li><a href="../control-flow/break.html">break</a></li>
+<li><a href="../control-flow/continue.html">continue</a></li>
+</ul>
+<h2>Function Categories</h2>
+<ul>
+<li><a href="../categories/signal-vector-generation.html">Signal/Vector Generation</a></li>
+<li><a href="../categories/modification-of-signal-vector.html">Modification of Signal/Vector</a></li>
+<li><a href="../categories/computation-functions.html">Computation Functions</a></li>
+<li><a href="../categories/math-functions.html">Math Functions</a></li>
+<li><a href="../categories/time-sequence-functions.html">Time-Sequence Functions</a></li>
+<li><a href="../categories/audio-playback-functions.html">Audio Playback Functions</a></li>
+<li><a href="../categories/graphic-functions.html">Graphic Functions</a></li>
+<li><a href="../categories/logical-functions.html">Logical Functions</a></li>
+<li><a href="../categories/file-handling-functions.html">File Handling Functions</a></li>
+<li><a href="../categories/miscellaneous-functions.html">Miscellaneous Functions</a></li>
+</ul>
+<h2>User-Defined Functions (UDFs)</h2>
+<ul>
+<li><a href="../topics/what-is-udf.html">What Is UDF</a></li>
+<li><a href="../topics/udf-debug-window.html">Debugging UDFs</a></li>
+</ul>
+<h2>Other Topics</h2>
+<ul>
+<li><a href="../topics/pseudo-variables.html">Pseudo Variables</a></li>
+<li><a href="../topics/graphics.html">Graphics and Handles</a></li>
+<li><a href="../topics/recording-callbacks.html">Recording Callbacks</a></li>
+</ul>
+<h2>Built-in Functions</h2>
+<ul>
+<li><a href="index.html">Built-in Functions</a></li>
+</ul>
+
+      </div>
+    </aside>
+    <main class="content">
+      
+      <h1><code>plot</code></h1>
+<p>Plot the data</p>
+<h2>Syntax</h2>
+<pre><code class="language-aux">y = plot ( x,y[=&quot;&quot;],opt[=&quot;&quot;] )
+y = plot ( handle,x,y[=&quot;&quot;],opt[=&quot;&quot;] )
+y = handle.plot ( x,y[=&quot;&quot;],opt[=&quot;&quot;] )
+</code></pre>
+<h2>Inputs</h2>
+<table><thead><tr><th>Argument</th><th>Type</th><th>Description</th><th>Unit</th></tr></thead><tbody><tr><td><code>handle</code></td><td>graphics handle</td><td>handle to the figure window or the axes</td><td>n/a</td></tr><tr><td><code>x</code></td><td>VECT or audio</td><td>x-data</td><td>-</td></tr><tr><td><code>y</code></td><td>VECT or audio</td><td>y-data</td><td>-</td></tr><tr><td><code>opt</code></td><td>text</td><td>plot option string--specifying color marker and line style (see notes)</td><td>-</td></tr></tbody></table>
+<h2>Outputs / Return Value</h2>
+<ul>
+<li><code>y</code>: <code>y</code> is the handle to the line object</li>
+</ul>
+<h2>Notes</h2>
+<ul>
+<li>If <code>handle</code> is omitted, this function creates a new figure window and plots</li>
+<li>If <code>y</code> is specified, <code>y</code> is plotted as a function of <code>x</code>.</li>
+<li>If <code>y</code> is omitted, <code>x</code> is plotted with the index (if non-audio) or the time (if audio) on the x-axis.</li>
+<li><code>opt</code> is a text not exceeding 4 characters specifying the color, the marker type and the line style.
+Color: r(ed) g(reen) b(lue) y(ellow) c(yan) m(agenta) h(white) (blac)k
+Marker: o circle s square . point * asterisk x cross + plussign d diamond ^ upward-pointingtriangle v downward-pointingtriangle &gt; right-pointingtriangle &lt; left-pointingtriangle
+Linestyle: - solid : dotted -- dashed -. dash-dot</li>
+<li>The default marker type is . (point)</li>
+<li>The default line style is solid, but if only the marker type is specified, the line style will become none (i.e., in order to make the line tyle none, specify &quot;.&quot;)</li>
+<li>The default color is blue</li>
+<li>All the other graphic properties can be directly manipulated with the relevant member variables.</li>
+</ul>
+<h2>Examples</h2>
+<pre><code class="language-aux">plot(x) // plot x with the default parameters
+</code></pre>
+<pre><code class="language-aux">plot(x,y) // plot y as a function of x with the default parameters
+</code></pre>
+<pre><code class="language-aux">plot(x,&quot;r&quot;) // plot x with the red line
+</code></pre>
+<pre><code class="language-aux">plot(x,&quot;o&quot;) // plot x with the marker &quot;o&quot; and no line
+</code></pre>
+<pre><code class="language-aux">plot(x,&quot;*&quot;:) // plot x with the marker &quot;*&quot; and dotted line
+</code></pre>
+<pre><code class="language-aux">plot(x,y,&quot;o&quot;) // plot y as a function of x with the marker &quot;o&quot; and no line
+</code></pre>
+<pre><code class="language-aux">plot(x,y,&quot;*:&quot;) // plot y as a function of x with the marker &quot;*&quot; and dotted line
+</code></pre>
+<pre><code class="language-aux">plot(h,x) // plot x in h (either a figure window handle or axes handle)
+</code></pre>
+<pre><code class="language-aux">plot(h,x,y)
+</code></pre>
+<pre><code class="language-aux">plot(h,x,y,&quot;r&quot;)
+</code></pre>
+<h2>See Also</h2>
+<ul>
+<li><a href="figure.html">figure</a></li>
+<li><a href="axes.html">axes</a></li>
+<li><a href="text.html">text</a></li>
+<li><a href="delete.html">delete</a></li>
+<li><a href="line.html">line</a></li>
+</ul>
+<h2>Review Status</h2>
+<ul>
+<li>Legacy parameter naming does not exactly match current engine metadata and should be reviewed manually.</li>
+</ul>
+
+    </main>
+  </div>
+</body>
+</html>

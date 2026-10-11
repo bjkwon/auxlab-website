@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>+` and `- | AUXLAB Help</title>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-title" href="../index.html">AUXLAB Help</a>
+      <nav class="site-links">
+        <a href="../toc.html">TOC</a>
+      </nav>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar__inner">
+        <h1>AUXLAB Help TOC</h1>
+<h2>Introduction</h2>
+<ul>
+<li><a href="../topics/introduction.html">Introduction</a></li>
+<li><a href="../topics/credits.html">Credits</a></li>
+</ul>
+<h2>Getting Started</h2>
+<ul>
+<li><a href="../topics/syntax-basics.html">Syntax Basics</a></li>
+<li><a href="../topics/vectors.html">Vectors</a></li>
+<li><a href="../topics/matrices.html">Matrices</a></li>
+</ul>
+<h2>Data Types</h2>
+<ul>
+<li><a href="../topics/data-types.html">Data Types</a></li>
+<li><a href="../topics/time-sequence.html">Time Sequence</a></li>
+</ul>
+<h2>Operators</h2>
+<ul>
+<li><a href="../topics/operators.html">Operators Overview</a></li>
+<li><a href="catalog.html">Operator Catalog</a></li>
+</ul>
+<h2>Compound Operators</h2>
+<ul>
+<li><a href="../topics/compound-operators.html">Compound Operators Overview</a></li>
+<li><a href="compound-operator-catalog.html">Compound Operator Catalog</a></li>
+</ul>
+<h2>Loops and Conditionals</h2>
+<ul>
+<li><a href="../topics/loops-and-conditionals.html">Loops and Conditionals</a></li>
+<li><a href="../control-flow/if.html">if</a></li>
+<li><a href="../control-flow/for.html">for</a></li>
+<li><a href="../control-flow/while.html">while</a></li>
+<li><a href="../control-flow/switch.html">switch</a></li>
+<li><a href="../control-flow/break.html">break</a></li>
+<li><a href="../control-flow/continue.html">continue</a></li>
+</ul>
+<h2>Function Categories</h2>
+<ul>
+<li><a href="../categories/signal-vector-generation.html">Signal/Vector Generation</a></li>
+<li><a href="../categories/modification-of-signal-vector.html">Modification of Signal/Vector</a></li>
+<li><a href="../categories/computation-functions.html">Computation Functions</a></li>
+<li><a href="../categories/math-functions.html">Math Functions</a></li>
+<li><a href="../categories/time-sequence-functions.html">Time-Sequence Functions</a></li>
+<li><a href="../categories/audio-playback-functions.html">Audio Playback Functions</a></li>
+<li><a href="../categories/graphic-functions.html">Graphic Functions</a></li>
+<li><a href="../categories/logical-functions.html">Logical Functions</a></li>
+<li><a href="../categories/file-handling-functions.html">File Handling Functions</a></li>
+<li><a href="../categories/miscellaneous-functions.html">Miscellaneous Functions</a></li>
+</ul>
+<h2>User-Defined Functions (UDFs)</h2>
+<ul>
+<li><a href="../topics/what-is-udf.html">What Is UDF</a></li>
+<li><a href="../topics/udf-debug-window.html">Debugging UDFs</a></li>
+</ul>
+<h2>Other Topics</h2>
+<ul>
+<li><a href="../topics/pseudo-variables.html">Pseudo Variables</a></li>
+<li><a href="../topics/graphics.html">Graphics and Handles</a></li>
+<li><a href="../topics/recording-callbacks.html">Recording Callbacks</a></li>
+</ul>
+<h2>Built-in Functions</h2>
+<ul>
+<li><a href="../functions/index.html">Built-in Functions</a></li>
+</ul>
+
+      </div>
+    </aside>
+    <main class="content">
+      
+      <h1><code>+</code> and <code>-</code></h1>
+<p>Arithmetic addition and subtraction in AUX work across scalars, vectors, audio signals, text, time sequences, and null values.</p>
+<h2>Syntax</h2>
+<pre><code class="language-aux">z = x + y
+z = x - y
+</code></pre>
+<h2>Operands and Result</h2>
+<table><thead><tr><th>x</th><th>y</th><th>z</th></tr></thead><tbody><tr><td><code>NUL</code></td><td>anything</td><td>same as the non-null operand</td></tr><tr><td><code>SCAL</code></td><td>anything</td><td>same shape/type as the other operand when supported</td></tr><tr><td><code>VCT</code></td><td><code>VCT</code></td><td><code>VCT</code></td></tr><tr><td><code>VCT</code></td><td><code>AUD</code></td><td><code>AUD</code></td></tr><tr><td><code>TSEQ</code></td><td>array/time-sequence forms</td><td><code>TSEQ</code> when supported</td></tr></tbody></table>
+<p>Allowed types: <code>SCAL</code>, <code>VCT</code>, <code>AUD</code>, <code>TEXT</code>, <code>TSEQ</code>, <code>NUL</code><br />
+Not allowed: <code>CLASS</code>, <code>CELL</code></p>
+<h2>Notes</h2>
+<ul>
+<li>For <code>SCAL + VCT</code> and <code>SCAL + AUD</code>, the scalar is applied to the entire array or signal.</li>
+<li>For <code>VCT + VCT</code> and <code>VCT + AUD</code>, the operation proceeds while both operands have values available.</li>
+<li>For <code>AUD + AUD</code>, the operation is time-based and is applied wherever both signals are present.</li>
+<li>For <code>SCAL + TSEQ</code>, the scalar is added to the value of the time sequence at each time point.</li>
+<li>For <code>TSEQ + TSEQ</code>, both operands must have the same number of time points, although the actual times do not need to match.</li>
+<li>When both operands are grouped as matrices, they must have the same number of groups (rows).</li>
+<li>Addition is commutative. Subtraction is not.</li>
+</ul>
+<h2>Examples</h2>
+<pre><code class="language-aux">AUX&gt; noise(30)@-10 + tone(200,10)@-10 &gt;&gt;50
+z =
+audio (0.0ms~30.0ms) (50.0ms~60.0ms)
+</code></pre>
+<p><img src="../assets/operators/op_plus_1.PNG" alt="Plus/minus example 1" /></p>
+<pre><code class="language-aux">AUX&gt; tone(100,100)@-6 + tone(200,100)@-6 &gt;&gt;50
+z =
+audio (0.0ms~150.0ms)
+</code></pre>
+<p><img src="../assets/operators/op_plus_2.PNG" alt="Plus/minus example 2" /></p>
+<p>Current source basis:</p>
+<ul>
+<li><code>op_plus.html</code></li>
+</ul>
+
+    </main>
+  </div>
+</body>
+</html>

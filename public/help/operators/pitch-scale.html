@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title># | AUXLAB Help</title>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-title" href="../index.html">AUXLAB Help</a>
+      <nav class="site-links">
+        <a href="../toc.html">TOC</a>
+      </nav>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar__inner">
+        <h1>AUXLAB Help TOC</h1>
+<h2>Introduction</h2>
+<ul>
+<li><a href="../topics/introduction.html">Introduction</a></li>
+<li><a href="../topics/credits.html">Credits</a></li>
+</ul>
+<h2>Getting Started</h2>
+<ul>
+<li><a href="../topics/syntax-basics.html">Syntax Basics</a></li>
+<li><a href="../topics/vectors.html">Vectors</a></li>
+<li><a href="../topics/matrices.html">Matrices</a></li>
+</ul>
+<h2>Data Types</h2>
+<ul>
+<li><a href="../topics/data-types.html">Data Types</a></li>
+<li><a href="../topics/time-sequence.html">Time Sequence</a></li>
+</ul>
+<h2>Operators</h2>
+<ul>
+<li><a href="../topics/operators.html">Operators Overview</a></li>
+<li><a href="catalog.html">Operator Catalog</a></li>
+</ul>
+<h2>Compound Operators</h2>
+<ul>
+<li><a href="../topics/compound-operators.html">Compound Operators Overview</a></li>
+<li><a href="compound-operator-catalog.html">Compound Operator Catalog</a></li>
+</ul>
+<h2>Loops and Conditionals</h2>
+<ul>
+<li><a href="../topics/loops-and-conditionals.html">Loops and Conditionals</a></li>
+<li><a href="../control-flow/if.html">if</a></li>
+<li><a href="../control-flow/for.html">for</a></li>
+<li><a href="../control-flow/while.html">while</a></li>
+<li><a href="../control-flow/switch.html">switch</a></li>
+<li><a href="../control-flow/break.html">break</a></li>
+<li><a href="../control-flow/continue.html">continue</a></li>
+</ul>
+<h2>Function Categories</h2>
+<ul>
+<li><a href="../categories/signal-vector-generation.html">Signal/Vector Generation</a></li>
+<li><a href="../categories/modification-of-signal-vector.html">Modification of Signal/Vector</a></li>
+<li><a href="../categories/computation-functions.html">Computation Functions</a></li>
+<li><a href="../categories/math-functions.html">Math Functions</a></li>
+<li><a href="../categories/time-sequence-functions.html">Time-Sequence Functions</a></li>
+<li><a href="../categories/audio-playback-functions.html">Audio Playback Functions</a></li>
+<li><a href="../categories/graphic-functions.html">Graphic Functions</a></li>
+<li><a href="../categories/logical-functions.html">Logical Functions</a></li>
+<li><a href="../categories/file-handling-functions.html">File Handling Functions</a></li>
+<li><a href="../categories/miscellaneous-functions.html">Miscellaneous Functions</a></li>
+</ul>
+<h2>User-Defined Functions (UDFs)</h2>
+<ul>
+<li><a href="../topics/what-is-udf.html">What Is UDF</a></li>
+<li><a href="../topics/udf-debug-window.html">Debugging UDFs</a></li>
+</ul>
+<h2>Other Topics</h2>
+<ul>
+<li><a href="../topics/pseudo-variables.html">Pseudo Variables</a></li>
+<li><a href="../topics/graphics.html">Graphics and Handles</a></li>
+<li><a href="../topics/recording-callbacks.html">Recording Callbacks</a></li>
+</ul>
+<h2>Built-in Functions</h2>
+<ul>
+<li><a href="../functions/index.html">Built-in Functions</a></li>
+</ul>
+
+      </div>
+    </aside>
+    <main class="content">
+      
+      <h1><code>#</code></h1>
+<p><code>#</code> changes the pitch of an audio signal without changing its duration.</p>
+<h2>Syntax</h2>
+<pre><code class="language-aux">z = x # y
+</code></pre>
+<h2>Operands and Result</h2>
+<table><thead><tr><th>x</th><th>y</th><th>z</th></tr></thead><tbody><tr><td><code>AUD</code></td><td><code>SCAL</code></td><td><code>AUD</code></td></tr></tbody></table>
+<h2>Notes</h2>
+<ul>
+<li>This is equivalent to <code>pitchscale(x,y)</code> or <code>x.pitchscale(y)</code>.</li>
+<li>See the <code>pitchscale</code> function for additional details.</li>
+</ul>
+<h2>Example</h2>
+<pre><code class="language-aux">AUX&gt; x=tone(500,50).sqrt@-6
+AUX&gt; y=x # 1.5 // all frequencies increased by a factor of 1.5
+</code></pre>
+<p><img src="../assets/operators/fscale1.PNG" alt="Pitch scale example 1" /></p>
+<p><img src="../assets/operators/fscale2.PNG" alt="Pitch scale example 2" /></p>
+<p>Current source basis:</p>
+<ul>
+<li><code>op_sharp.html</code></li>
+</ul>
+
+    </main>
+  </div>
+</body>
+</html>

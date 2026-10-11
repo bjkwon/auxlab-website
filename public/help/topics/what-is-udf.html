@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Is UDF | AUXLAB Help</title>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-title" href="../index.html">AUXLAB Help</a>
+      <nav class="site-links">
+        <a href="../toc.html">TOC</a>
+      </nav>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar__inner">
+        <h1>AUXLAB Help TOC</h1>
+<h2>Introduction</h2>
+<ul>
+<li><a href="introduction.html">Introduction</a></li>
+<li><a href="credits.html">Credits</a></li>
+</ul>
+<h2>Getting Started</h2>
+<ul>
+<li><a href="syntax-basics.html">Syntax Basics</a></li>
+<li><a href="vectors.html">Vectors</a></li>
+<li><a href="matrices.html">Matrices</a></li>
+</ul>
+<h2>Data Types</h2>
+<ul>
+<li><a href="data-types.html">Data Types</a></li>
+<li><a href="time-sequence.html">Time Sequence</a></li>
+</ul>
+<h2>Operators</h2>
+<ul>
+<li><a href="operators.html">Operators Overview</a></li>
+<li><a href="../operators/catalog.html">Operator Catalog</a></li>
+</ul>
+<h2>Compound Operators</h2>
+<ul>
+<li><a href="compound-operators.html">Compound Operators Overview</a></li>
+<li><a href="../operators/compound-operator-catalog.html">Compound Operator Catalog</a></li>
+</ul>
+<h2>Loops and Conditionals</h2>
+<ul>
+<li><a href="loops-and-conditionals.html">Loops and Conditionals</a></li>
+<li><a href="../control-flow/if.html">if</a></li>
+<li><a href="../control-flow/for.html">for</a></li>
+<li><a href="../control-flow/while.html">while</a></li>
+<li><a href="../control-flow/switch.html">switch</a></li>
+<li><a href="../control-flow/break.html">break</a></li>
+<li><a href="../control-flow/continue.html">continue</a></li>
+</ul>
+<h2>Function Categories</h2>
+<ul>
+<li><a href="../categories/signal-vector-generation.html">Signal/Vector Generation</a></li>
+<li><a href="../categories/modification-of-signal-vector.html">Modification of Signal/Vector</a></li>
+<li><a href="../categories/computation-functions.html">Computation Functions</a></li>
+<li><a href="../categories/math-functions.html">Math Functions</a></li>
+<li><a href="../categories/time-sequence-functions.html">Time-Sequence Functions</a></li>
+<li><a href="../categories/audio-playback-functions.html">Audio Playback Functions</a></li>
+<li><a href="../categories/graphic-functions.html">Graphic Functions</a></li>
+<li><a href="../categories/logical-functions.html">Logical Functions</a></li>
+<li><a href="../categories/file-handling-functions.html">File Handling Functions</a></li>
+<li><a href="../categories/miscellaneous-functions.html">Miscellaneous Functions</a></li>
+</ul>
+<h2>User-Defined Functions (UDFs)</h2>
+<ul>
+<li><a href="what-is-udf.html">What Is UDF</a></li>
+<li><a href="udf-debug-window.html">Debugging UDFs</a></li>
+</ul>
+<h2>Other Topics</h2>
+<ul>
+<li><a href="pseudo-variables.html">Pseudo Variables</a></li>
+<li><a href="graphics.html">Graphics and Handles</a></li>
+<li><a href="recording-callbacks.html">Recording Callbacks</a></li>
+</ul>
+<h2>Built-in Functions</h2>
+<ul>
+<li><a href="../functions/index.html">Built-in Functions</a></li>
+</ul>
+
+      </div>
+    </aside>
+    <main class="content">
+      
+      <h1>What Is UDF</h1>
+<p>User-defined functions, or UDFs, are AUX functions stored in <code>.aux</code> files. In <code>auxlab2</code>, a UDF is typically loaded from disk, registered with the engine, and then called by its file name without the <code>.aux</code> extension.</p>
+<h2>Basic Form</h2>
+<p>A simple UDF file can start with a function definition like this:</p>
+<pre><code class="language-aux">function y = myudf(x)
+y = x.sqrt
+</code></pre>
+<p>If this is saved as <code>myudf.aux</code> and the file is loaded, you can call it as:</p>
+<pre><code class="language-aux">out = myudf([1 4 9 16])
+</code></pre>
+<h2>Multiple Outputs</h2>
+<p>A UDF can return more than one output.</p>
+<pre><code class="language-aux">function [sumv, diffv] = pair_ops(a, b)
+sumv = a + b
+diffv = a - b
+</code></pre>
+<p>Usage:</p>
+<pre><code class="language-aux">[s, d] = pair_ops(10, 3)
+</code></pre>
+<h2>Member Functions</h2>
+<p>The current codebase also supports member-style UDF definitions.</p>
+<pre><code class="language-aux">member function out = myfunc(arg)
+out = name ++ sprintf(&quot;%d&quot;, id)
+</code></pre>
+<p>This form is useful when the function is meant to operate in a member-call context.</p>
+<h2>Working With UDF Files In auxlab2</h2>
+<p>In the current <code>auxlab2</code> application:</p>
+<ul>
+<li>choose <code>File &gt; Open UDF...</code> to load a <code>.aux</code> file</li>
+<li>the file name stem becomes the UDF name used for calls</li>
+<li>the current file can also be reopened quickly from the recent-UDF list</li>
+<li>when a watched UDF file changes on disk, <code>auxlab2</code> can reload it</li>
+</ul>
+<p>Under the hood, the app loads the file path, defines the UDF, and then registers it with the AUX engine.</p>
+<h2>Notes</h2>
+<ul>
+<li>The file name matters. A file named <code>myudf.aux</code> is expected to register as <code>myudf</code>.</li>
+<li>UDFs are part of the canonical help gap noted in the older documentation, so this page should keep growing as we verify more syntax details.</li>
+<li>For debugging a UDF in the current app, see <a href="udf-debug-window.html">Debugging UDFs</a>.</li>
+</ul>
+<p>Current source basis:</p>
+<ul>
+<li><code>auxlab2/src/AuxEngineFacade.cpp</code></li>
+<li><code>auxlab2/src/MainWindow.cpp</code></li>
+<li><code>aux_engine/example_apps/aux2/myudf.aux</code></li>
+<li><code>auxlab2/myfunc.aux</code></li>
+</ul>
+
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Debugging UDFs | AUXLAB Help</title>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-title" href="../index.html">AUXLAB Help</a>
+      <nav class="site-links">
+        <a href="../toc.html">TOC</a>
+      </nav>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar__inner">
+        <h1>AUXLAB Help TOC</h1>
+<h2>Introduction</h2>
+<ul>
+<li><a href="introduction.html">Introduction</a></li>
+<li><a href="credits.html">Credits</a></li>
+</ul>
+<h2>Getting Started</h2>
+<ul>
+<li><a href="syntax-basics.html">Syntax Basics</a></li>
+<li><a href="vectors.html">Vectors</a></li>
+<li><a href="matrices.html">Matrices</a></li>
+</ul>
+<h2>Data Types</h2>
+<ul>
+<li><a href="data-types.html">Data Types</a></li>
+<li><a href="time-sequence.html">Time Sequence</a></li>
+</ul>
+<h2>Operators</h2>
+<ul>
+<li><a href="operators.html">Operators Overview</a></li>
+<li><a href="../operators/catalog.html">Operator Catalog</a></li>
+</ul>
+<h2>Compound Operators</h2>
+<ul>
+<li><a href="compound-operators.html">Compound Operators Overview</a></li>
+<li><a href="../operators/compound-operator-catalog.html">Compound Operator Catalog</a></li>
+</ul>
+<h2>Loops and Conditionals</h2>
+<ul>
+<li><a href="loops-and-conditionals.html">Loops and Conditionals</a></li>
+<li><a href="../control-flow/if.html">if</a></li>
+<li><a href="../control-flow/for.html">for</a></li>
+<li><a href="../control-flow/while.html">while</a></li>
+<li><a href="../control-flow/switch.html">switch</a></li>
+<li><a href="../control-flow/break.html">break</a></li>
+<li><a href="../control-flow/continue.html">continue</a></li>
+</ul>
+<h2>Function Categories</h2>
+<ul>
+<li><a href="../categories/signal-vector-generation.html">Signal/Vector Generation</a></li>
+<li><a href="../categories/modification-of-signal-vector.html">Modification of Signal/Vector</a></li>
+<li><a href="../categories/computation-functions.html">Computation Functions</a></li>
+<li><a href="../categories/math-functions.html">Math Functions</a></li>
+<li><a href="../categories/time-sequence-functions.html">Time-Sequence Functions</a></li>
+<li><a href="../categories/audio-playback-functions.html">Audio Playback Functions</a></li>
+<li><a href="../categories/graphic-functions.html">Graphic Functions</a></li>
+<li><a href="../categories/logical-functions.html">Logical Functions</a></li>
+<li><a href="../categories/file-handling-functions.html">File Handling Functions</a></li>
+<li><a href="../categories/miscellaneous-functions.html">Miscellaneous Functions</a></li>
+</ul>
+<h2>User-Defined Functions (UDFs)</h2>
+<ul>
+<li><a href="what-is-udf.html">What Is UDF</a></li>
+<li><a href="udf-debug-window.html">Debugging UDFs</a></li>
+</ul>
+<h2>Other Topics</h2>
+<ul>
+<li><a href="pseudo-variables.html">Pseudo Variables</a></li>
+<li><a href="graphics.html">Graphics and Handles</a></li>
+<li><a href="recording-callbacks.html">Recording Callbacks</a></li>
+</ul>
+<h2>Built-in Functions</h2>
+<ul>
+<li><a href="../functions/index.html">Built-in Functions</a></li>
+</ul>
+
+      </div>
+    </aside>
+    <main class="content">
+      
+      <h1>Debugging UDFs</h1>
+<p><code>auxlab2</code> now includes a dedicated UDF Debug Window for editing and stepping through loaded UDF files.</p>
+<h2>Opening The Debug Window</h2>
+<p>Current menu entries include:</p>
+<ul>
+<li><code>File &gt; Open UDF...</code></li>
+<li><code>File &gt; Close UDF</code></li>
+<li><code>View &gt; Show Debug Window</code></li>
+<li><code>View &gt; Focus Debug Window</code></li>
+</ul>
+<p>When a UDF file is opened, the debug window can load that file, show its current breakpoints, and keep it available for stepping.</p>
+<h2>Breakpoints</h2>
+<p>The current app supports breakpoint toggling from both the menu and the debug window.</p>
+<p>Available control:</p>
+<ul>
+<li><code>Debug &gt; Toggle Breakpoint</code></li>
+<li>shortcut: <code>F9</code></li>
+</ul>
+<p>In the debug window, pressing <code>F9</code> toggles the breakpoint on the current cursor line.</p>
+<h2>Stepping Controls</h2>
+<p>The current debug actions are:</p>
+<ul>
+<li><code>Continue</code> with <code>F5</code></li>
+<li><code>Step Over</code> with <code>F10</code></li>
+<li><code>Step In</code> with <code>F11</code></li>
+<li><code>Step Out</code> with <code>Shift+F11</code></li>
+<li><code>Abort</code> with <code>Shift+F5</code></li>
+</ul>
+<p>These actions are available from the <code>Debug</code> menu and from buttons in the debug window itself.</p>
+<h2>What The Window Shows</h2>
+<p>The current UDF Debug Window includes:</p>
+<ul>
+<li>a status line such as <code>Debug state: paused</code></li>
+<li>a location line</li>
+<li>editable tabs for loaded <code>.aux</code> files</li>
+<li>save and save-all actions</li>
+<li>highlighted pause location</li>
+<li>highlighted breakpoint lines</li>
+</ul>
+<p>When execution pauses, the app moves the editor cursor to the paused line and centers the view there.</p>
+<h2>Typical Workflow</h2>
+<ol>
+<li>Open a <code>.aux</code> file with <code>File &gt; Open UDF...</code>.</li>
+<li>Show the debug window.</li>
+<li>Put the cursor on a line and press <code>F9</code> to set a breakpoint.</li>
+<li>Run the UDF from AUXLAB.</li>
+<li>When execution pauses, use <code>F10</code>, <code>F11</code>, <code>Shift+F11</code>, or <code>F5</code> to continue stepping.</li>
+<li>Save edits directly in the debug window if needed.</li>
+</ol>
+<h2>Notes</h2>
+<ul>
+<li>Breakpoints are registered against the current UDF name and line number.</li>
+<li>If the file changes on disk, <code>auxlab2</code> can reload it and refresh the debug view.</li>
+<li>The current implementation is specifically centered on UDF debugging rather than a general-purpose debugger for every execution context.</li>
+</ul>
+<p>Current source basis:</p>
+<ul>
+<li><code>auxlab2/src/MainWindow.cpp</code></li>
+<li><code>auxlab2/src/UdfDebugWindow.h</code></li>
+<li><code>auxlab2/src/UdfDebugWindow.cpp</code></li>
+<li><code>auxlab2/src/AuxEngineFacade.cpp</code></li>
+<li><code>aux_engine/include/auxe/auxe.h</code></li>
+</ul>
+
+    </main>
+  </div>
+</body>
+</html>

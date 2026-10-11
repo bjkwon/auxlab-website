@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>switch | AUXLAB Help</title>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-title" href="../index.html">AUXLAB Help</a>
+      <nav class="site-links">
+        <a href="../toc.html">TOC</a>
+      </nav>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar__inner">
+        <h1>AUXLAB Help TOC</h1>
+<h2>Introduction</h2>
+<ul>
+<li><a href="../topics/introduction.html">Introduction</a></li>
+<li><a href="../topics/credits.html">Credits</a></li>
+</ul>
+<h2>Getting Started</h2>
+<ul>
+<li><a href="../topics/syntax-basics.html">Syntax Basics</a></li>
+<li><a href="../topics/vectors.html">Vectors</a></li>
+<li><a href="../topics/matrices.html">Matrices</a></li>
+</ul>
+<h2>Data Types</h2>
+<ul>
+<li><a href="../topics/data-types.html">Data Types</a></li>
+<li><a href="../topics/time-sequence.html">Time Sequence</a></li>
+</ul>
+<h2>Operators</h2>
+<ul>
+<li><a href="../topics/operators.html">Operators Overview</a></li>
+<li><a href="../operators/catalog.html">Operator Catalog</a></li>
+</ul>
+<h2>Compound Operators</h2>
+<ul>
+<li><a href="../topics/compound-operators.html">Compound Operators Overview</a></li>
+<li><a href="../operators/compound-operator-catalog.html">Compound Operator Catalog</a></li>
+</ul>
+<h2>Loops and Conditionals</h2>
+<ul>
+<li><a href="../topics/loops-and-conditionals.html">Loops and Conditionals</a></li>
+<li><a href="if.html">if</a></li>
+<li><a href="for.html">for</a></li>
+<li><a href="while.html">while</a></li>
+<li><a href="switch.html">switch</a></li>
+<li><a href="break.html">break</a></li>
+<li><a href="continue.html">continue</a></li>
+</ul>
+<h2>Function Categories</h2>
+<ul>
+<li><a href="../categories/signal-vector-generation.html">Signal/Vector Generation</a></li>
+<li><a href="../categories/modification-of-signal-vector.html">Modification of Signal/Vector</a></li>
+<li><a href="../categories/computation-functions.html">Computation Functions</a></li>
+<li><a href="../categories/math-functions.html">Math Functions</a></li>
+<li><a href="../categories/time-sequence-functions.html">Time-Sequence Functions</a></li>
+<li><a href="../categories/audio-playback-functions.html">Audio Playback Functions</a></li>
+<li><a href="../categories/graphic-functions.html">Graphic Functions</a></li>
+<li><a href="../categories/logical-functions.html">Logical Functions</a></li>
+<li><a href="../categories/file-handling-functions.html">File Handling Functions</a></li>
+<li><a href="../categories/miscellaneous-functions.html">Miscellaneous Functions</a></li>
+</ul>
+<h2>User-Defined Functions (UDFs)</h2>
+<ul>
+<li><a href="../topics/what-is-udf.html">What Is UDF</a></li>
+<li><a href="../topics/udf-debug-window.html">Debugging UDFs</a></li>
+</ul>
+<h2>Other Topics</h2>
+<ul>
+<li><a href="../topics/pseudo-variables.html">Pseudo Variables</a></li>
+<li><a href="../topics/graphics.html">Graphics and Handles</a></li>
+<li><a href="../topics/recording-callbacks.html">Recording Callbacks</a></li>
+</ul>
+<h2>Built-in Functions</h2>
+<ul>
+<li><a href="../functions/index.html">Built-in Functions</a></li>
+</ul>
+
+      </div>
+    </aside>
+    <main class="content">
+      
+      <h1>switch</h1>
+<h2>Form</h2>
+<pre><code class="language-text">switch expression_ref
+    case expression1
+        ...
+    case expression2
+        ...
+    otherwise
+        ...
+end
+</code></pre>
+<h2>Notes</h2>
+<ul>
+<li>The documented help says <code>expression</code> can be a scalar, vector, string, or audio object.</li>
+</ul>
+<h2>Example</h2>
+<p>The historical help gives an example user-defined function:</p>
+<pre><code class="language-text">function out = test_switch(in)
+switch in
+  case 99
+    out=9999;
+  case &quot;bj&quot;
+    out=in++&quot;kwon&quot;;
+  case tone(440,10)@-20
+    out=in.rms;
+  case noise(30)
+    out=&quot;you can never have this output.&quot;;
+  otherwise
+    out=&quot;Not one of prepared input items.&quot;;
+end
+</code></pre>
+<p>Example calls shown in the help:</p>
+<pre><code class="language-text">AUX&gt; test_switch(99)
+ans =
+  9999
+</code></pre>
+<pre><code class="language-text">AUX&gt; test_switch(&quot;bj&quot;)
+ans =
+  &quot;bjkwon&quot;
+</code></pre>
+<pre><code class="language-text">AUX&gt; test_switch(tone(440,5+5)@-20)
+ans =
+  -20
+</code></pre>
+<pre><code class="language-text">AUX&gt; test_switch(99.0001)
+ans =
+  &quot;Not one of prepared input items.&quot;
+</code></pre>
+<pre><code class="language-text">AUX&gt; test_switch(noise(30))
+ans =
+  &quot;Not one of prepared input items.&quot;
+</code></pre>
+<p>Current source basis:</p>
+<ul>
+<li><code>switch.html</code> in <code>html-CREATED</code></li>
+</ul>
+
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Graphics and Handles | AUXLAB Help</title>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-title" href="../index.html">AUXLAB Help</a>
+      <nav class="site-links">
+        <a href="../toc.html">TOC</a>
+      </nav>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar__inner">
+        <h1>AUXLAB Help TOC</h1>
+<h2>Introduction</h2>
+<ul>
+<li><a href="introduction.html">Introduction</a></li>
+<li><a href="credits.html">Credits</a></li>
+</ul>
+<h2>Getting Started</h2>
+<ul>
+<li><a href="syntax-basics.html">Syntax Basics</a></li>
+<li><a href="vectors.html">Vectors</a></li>
+<li><a href="matrices.html">Matrices</a></li>
+</ul>
+<h2>Data Types</h2>
+<ul>
+<li><a href="data-types.html">Data Types</a></li>
+<li><a href="time-sequence.html">Time Sequence</a></li>
+</ul>
+<h2>Operators</h2>
+<ul>
+<li><a href="operators.html">Operators Overview</a></li>
+<li><a href="../operators/catalog.html">Operator Catalog</a></li>
+</ul>
+<h2>Compound Operators</h2>
+<ul>
+<li><a href="compound-operators.html">Compound Operators Overview</a></li>
+<li><a href="../operators/compound-operator-catalog.html">Compound Operator Catalog</a></li>
+</ul>
+<h2>Loops and Conditionals</h2>
+<ul>
+<li><a href="loops-and-conditionals.html">Loops and Conditionals</a></li>
+<li><a href="../control-flow/if.html">if</a></li>
+<li><a href="../control-flow/for.html">for</a></li>
+<li><a href="../control-flow/while.html">while</a></li>
+<li><a href="../control-flow/switch.html">switch</a></li>
+<li><a href="../control-flow/break.html">break</a></li>
+<li><a href="../control-flow/continue.html">continue</a></li>
+</ul>
+<h2>Function Categories</h2>
+<ul>
+<li><a href="../categories/signal-vector-generation.html">Signal/Vector Generation</a></li>
+<li><a href="../categories/modification-of-signal-vector.html">Modification of Signal/Vector</a></li>
+<li><a href="../categories/computation-functions.html">Computation Functions</a></li>
+<li><a href="../categories/math-functions.html">Math Functions</a></li>
+<li><a href="../categories/time-sequence-functions.html">Time-Sequence Functions</a></li>
+<li><a href="../categories/audio-playback-functions.html">Audio Playback Functions</a></li>
+<li><a href="../categories/graphic-functions.html">Graphic Functions</a></li>
+<li><a href="../categories/logical-functions.html">Logical Functions</a></li>
+<li><a href="../categories/file-handling-functions.html">File Handling Functions</a></li>
+<li><a href="../categories/miscellaneous-functions.html">Miscellaneous Functions</a></li>
+</ul>
+<h2>User-Defined Functions (UDFs)</h2>
+<ul>
+<li><a href="what-is-udf.html">What Is UDF</a></li>
+<li><a href="udf-debug-window.html">Debugging UDFs</a></li>
+</ul>
+<h2>Other Topics</h2>
+<ul>
+<li><a href="pseudo-variables.html">Pseudo Variables</a></li>
+<li><a href="graphics.html">Graphics and Handles</a></li>
+<li><a href="recording-callbacks.html">Recording Callbacks</a></li>
+</ul>
+<h2>Built-in Functions</h2>
+<ul>
+<li><a href="../functions/index.html">Built-in Functions</a></li>
+</ul>
+
+      </div>
+    </aside>
+    <main class="content">
+      
+      <h1>Graphics and Handles</h1>
+<p>The current AUXLAB graphics system is handle-based. Functions such as <code>figure</code>, <code>axes</code>, <code>plot</code>, <code>line</code>, <code>text</code>, <code>delete</code>, and <code>repaint</code> work with runtime graphics handles rather than only with implicit global state.</p>
+<h2>Current Handle Variables</h2>
+<p>Two predefined variables expose the currently active graphics objects:</p>
+<ul>
+<li><code>gcf</code>: current figure handle</li>
+<li><code>gca</code>: current axes handle</li>
+</ul>
+<p>These are pseudo variables, not ordinary user variables. They depend on an installed graphics backend. If the frontend does not provide graphics support, graphics calls can fail with backend-availability errors.</p>
+<h2>Creating Graphics Objects</h2>
+<p>Typical graphics setup now looks like this:</p>
+<pre><code class="language-aux">h = figure
+ax = axes(h)
+plot(ax, [1 2 3 4])
+repaint(h)
+</code></pre>
+<p>The current engine metadata shows these common calling patterns:</p>
+<ul>
+<li><code>figure([handle_or_pos_or_name])</code></li>
+<li><code>axes([handle_or_pos])</code></li>
+<li><code>plot(x, [y_or_style], [style], [target_handle])</code></li>
+<li><code>line(x, [y], [target_handle])</code></li>
+<li><code>text(x, y, string, [target_handle])</code></li>
+</ul>
+<p>Passing a target handle is the clearest way to control which object receives the drawing operation.</p>
+<h2>Handle Properties</h2>
+<p>Graphics handles can expose and accept properties through member-style access. In current <code>auxlab2</code> code, axes properties such as these are already used:</p>
+<ul>
+<li><code>xlim</code></li>
+<li><code>ylim</code></li>
+</ul>
+<p>Example:</p>
+<pre><code class="language-aux">h = figure
+ax = axes(h)
+ax.xlim = [0 10]
+ax.ylim = [-1 1]
+plot(ax, tone(440, 500))
+repaint(h)
+</code></pre>
+<p>The older help system had only partial graphics property documentation. The new canonical set should document verified properties page by page as they are confirmed in the current backend.</p>
+<h2>Example With Callback-Owned Graphics</h2>
+<p>The repository already contains a live example in <code>cb1.aux</code>:</p>
+<pre><code class="language-aux">function [out,h,ax]=cb1(in)
+if in.?index==0
+    out = []
+    h=figure
+    ax = axes(h)
+    ax.xlim=[0 10]
+else
+    out ++= in.?data
+    plot(ax, out)
+    ax.xlim=[0 10]
+    repaint(h)
+end
+</code></pre>
+<p>This shows an important current pattern:</p>
+<ul>
+<li>create the figure and axes on callback index <code>0</code></li>
+<li>store returned handles</li>
+<li>update the same graphics objects on later callback calls</li>
+</ul>
+<h2>Notes</h2>
+<ul>
+<li><code>gcf</code> and <code>gca</code> report the current figure and axes only when the active graphics backend provides those queries.</li>
+<li>Graphics behavior now depends on the frontend. <code>aux_engine</code> registers the functions, but the runtime semantics come from the installed backend in <code>auxlab2</code> or another host.</li>
+<li>For the current pseudo-variable list, see <a href="pseudo-variables.html">Pseudo Variables</a>.</li>
+</ul>
+<p>Current source basis:</p>
+<ul>
+<li><code>aux_engine/src/func/graphics_builtin.cpp</code></li>
+<li><code>auxlab2/src/MainWindow.cpp</code></li>
+<li><code>auxlab2/cb1.aux</code></li>
+</ul>
+
+    </main>
+  </div>
+</body>
+</html>

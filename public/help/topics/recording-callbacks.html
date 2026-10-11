@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recording Callbacks | AUXLAB Help</title>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-title" href="../index.html">AUXLAB Help</a>
+      <nav class="site-links">
+        <a href="../toc.html">TOC</a>
+      </nav>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar__inner">
+        <h1>AUXLAB Help TOC</h1>
+<h2>Introduction</h2>
+<ul>
+<li><a href="introduction.html">Introduction</a></li>
+<li><a href="credits.html">Credits</a></li>
+</ul>
+<h2>Getting Started</h2>
+<ul>
+<li><a href="syntax-basics.html">Syntax Basics</a></li>
+<li><a href="vectors.html">Vectors</a></li>
+<li><a href="matrices.html">Matrices</a></li>
+</ul>
+<h2>Data Types</h2>
+<ul>
+<li><a href="data-types.html">Data Types</a></li>
+<li><a href="time-sequence.html">Time Sequence</a></li>
+</ul>
+<h2>Operators</h2>
+<ul>
+<li><a href="operators.html">Operators Overview</a></li>
+<li><a href="../operators/catalog.html">Operator Catalog</a></li>
+</ul>
+<h2>Compound Operators</h2>
+<ul>
+<li><a href="compound-operators.html">Compound Operators Overview</a></li>
+<li><a href="../operators/compound-operator-catalog.html">Compound Operator Catalog</a></li>
+</ul>
+<h2>Loops and Conditionals</h2>
+<ul>
+<li><a href="loops-and-conditionals.html">Loops and Conditionals</a></li>
+<li><a href="../control-flow/if.html">if</a></li>
+<li><a href="../control-flow/for.html">for</a></li>
+<li><a href="../control-flow/while.html">while</a></li>
+<li><a href="../control-flow/switch.html">switch</a></li>
+<li><a href="../control-flow/break.html">break</a></li>
+<li><a href="../control-flow/continue.html">continue</a></li>
+</ul>
+<h2>Function Categories</h2>
+<ul>
+<li><a href="../categories/signal-vector-generation.html">Signal/Vector Generation</a></li>
+<li><a href="../categories/modification-of-signal-vector.html">Modification of Signal/Vector</a></li>
+<li><a href="../categories/computation-functions.html">Computation Functions</a></li>
+<li><a href="../categories/math-functions.html">Math Functions</a></li>
+<li><a href="../categories/time-sequence-functions.html">Time-Sequence Functions</a></li>
+<li><a href="../categories/audio-playback-functions.html">Audio Playback Functions</a></li>
+<li><a href="../categories/graphic-functions.html">Graphic Functions</a></li>
+<li><a href="../categories/logical-functions.html">Logical Functions</a></li>
+<li><a href="../categories/file-handling-functions.html">File Handling Functions</a></li>
+<li><a href="../categories/miscellaneous-functions.html">Miscellaneous Functions</a></li>
+</ul>
+<h2>User-Defined Functions (UDFs)</h2>
+<ul>
+<li><a href="what-is-udf.html">What Is UDF</a></li>
+<li><a href="udf-debug-window.html">Debugging UDFs</a></li>
+</ul>
+<h2>Other Topics</h2>
+<ul>
+<li><a href="pseudo-variables.html">Pseudo Variables</a></li>
+<li><a href="graphics.html">Graphics and Handles</a></li>
+<li><a href="recording-callbacks.html">Recording Callbacks</a></li>
+</ul>
+<h2>Built-in Functions</h2>
+<ul>
+<li><a href="../functions/index.html">Built-in Functions</a></li>
+</ul>
+
+      </div>
+    </aside>
+    <main class="content">
+      
+      <h1>Recording Callbacks</h1>
+<p>The current <code>record</code> implementation supports both direct recording and callback-driven asynchronous recording.</p>
+<h2>Direct Recording</h2>
+<p>Direct recording returns an audio value immediately.</p>
+<pre><code class="language-aux">x = record
+y = record(0, 1000, 1)
+</code></pre>
+<p>Current argument meaning:</p>
+<ul>
+<li><code>device_id</code></li>
+<li><code>duration_ms</code></li>
+<li><code>channels</code></li>
+<li><code>block_ms</code></li>
+</ul>
+<p>For ordinary <code>record()</code>, the engine currently accepts up to three explicit arguments:</p>
+<ul>
+<li><code>record()</code></li>
+<li><code>record(device_id)</code></li>
+<li><code>record(device_id, duration_ms)</code></li>
+<li><code>record(device_id, duration_ms, channels)</code></li>
+</ul>
+<h2>Callback Form</h2>
+<p>The async form uses a callback name:</p>
+<pre><code class="language-aux">h = record(0, -1, 1, 100).cb1
+</code></pre>
+<p>In the current engine:</p>
+<ul>
+<li>the callback form can take up to four arguments: <code>device_id</code>, <code>duration_ms</code>, <code>channels</code>, <code>block_ms</code></li>
+<li><code>duration_ms</code> may be <code>-1</code> for indefinite recording</li>
+<li><code>channels</code> must currently be <code>1</code> or <code>2</code></li>
+<li><code>block_ms</code> must be positive</li>
+</ul>
+<p>The callback name after the dot is required in callback mode.</p>
+<h2>Callback Payload</h2>
+<p>The current callback payload contains:</p>
+<ul>
+<li><code>sample_rate</code></li>
+<li><code>num_channels</code></li>
+<li><code>callback_index</code></li>
+<li><code>interleaved</code></li>
+</ul>
+<p>In AUX callback code, this payload is exposed through the input argument. The checked-in example <code>cb1.aux</code> uses:</p>
+<ul>
+<li><code>in.?index</code> to detect the open call</li>
+<li><code>in.?data</code> for later audio blocks</li>
+</ul>
+<p>That means the callback is invoked in phases:</p>
+<ul>
+<li>callback index <code>0</code>: open/setup phase</li>
+<li>callback index <code>1</code> and later: recorded block delivery</li>
+</ul>
+<h2>Example</h2>
+<p>This example is already present in the repo and shows a plotting callback:</p>
+<pre><code class="language-aux">function [out,h,ax]=cb1(in)
+if in.?index==0
+    out = []
+    h=figure
+    ax = axes(h)
+    ax.xlim=[0 10]
+else
+    out ++= in.?data
+    plot(ax, out)
+    ax.xlim=[0 10]
+    repaint(h)
+end
+</code></pre>
+<p>This pattern is useful because the callback can both:</p>
+<ul>
+<li>accumulate captured audio into <code>out</code></li>
+<li>create and update graphics handles across callback invocations</li>
+</ul>
+<h2>Handle State During Recording</h2>
+<p>The runtime recording handle currently carries members such as:</p>
+<ul>
+<li><code>type</code></li>
+<li><code>id</code></li>
+<li><code>devID</code></li>
+<li><code>fs</code></li>
+<li><code>channels</code></li>
+<li><code>dur</code></li>
+<li><code>block</code></li>
+<li><code>durRec</code></li>
+<li><code>durLeft</code></li>
+<li><code>prog</code></li>
+<li><code>active</code></li>
+<li><code>paused</code></li>
+</ul>
+<p>These fields are updated while recording progresses, and <code>auxlab2</code> also attaches callback outputs back onto the handle state when possible.</p>
+<h2>Notes</h2>
+<ul>
+<li>Callback output and preview text may appear in the <code>auxlab2</code> console.</li>
+<li>In <code>auxlab2</code>, callback failures stop the recording session.</li>
+<li>Recording support depends on an installed playback/recording backend in the active frontend.</li>
+</ul>
+<p>Current source basis:</p>
+<ul>
+<li><code>aux_engine/src/func/record_builtin.cpp</code></li>
+<li><code>aux_engine/include/auxe/auxe.h</code></li>
+<li><code>auxlab2/src/AuxEngineFacade.cpp</code></li>
+<li><code>auxlab2/src/MainWindow.cpp</code></li>
+<li><code>auxlab2/cb1.aux</code></li>
+</ul>
+
+    </main>
+  </div>
+</body>
+</html>

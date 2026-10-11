@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Built-in Function Migration Mismatches | AUXLAB Help</title>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-title" href="../index.html">AUXLAB Help</a>
+      <nav class="site-links">
+        <a href="../toc.html">TOC</a>
+      </nav>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar__inner">
+        <h1>AUXLAB Help TOC</h1>
+<h2>Introduction</h2>
+<ul>
+<li><a href="../topics/introduction.html">Introduction</a></li>
+<li><a href="../topics/credits.html">Credits</a></li>
+</ul>
+<h2>Getting Started</h2>
+<ul>
+<li><a href="../topics/syntax-basics.html">Syntax Basics</a></li>
+<li><a href="../topics/vectors.html">Vectors</a></li>
+<li><a href="../topics/matrices.html">Matrices</a></li>
+</ul>
+<h2>Data Types</h2>
+<ul>
+<li><a href="../topics/data-types.html">Data Types</a></li>
+<li><a href="../topics/time-sequence.html">Time Sequence</a></li>
+</ul>
+<h2>Operators</h2>
+<ul>
+<li><a href="../topics/operators.html">Operators Overview</a></li>
+<li><a href="../operators/catalog.html">Operator Catalog</a></li>
+</ul>
+<h2>Compound Operators</h2>
+<ul>
+<li><a href="../topics/compound-operators.html">Compound Operators Overview</a></li>
+<li><a href="../operators/compound-operator-catalog.html">Compound Operator Catalog</a></li>
+</ul>
+<h2>Loops and Conditionals</h2>
+<ul>
+<li><a href="../topics/loops-and-conditionals.html">Loops and Conditionals</a></li>
+<li><a href="../control-flow/if.html">if</a></li>
+<li><a href="../control-flow/for.html">for</a></li>
+<li><a href="../control-flow/while.html">while</a></li>
+<li><a href="../control-flow/switch.html">switch</a></li>
+<li><a href="../control-flow/break.html">break</a></li>
+<li><a href="../control-flow/continue.html">continue</a></li>
+</ul>
+<h2>Function Categories</h2>
+<ul>
+<li><a href="../categories/signal-vector-generation.html">Signal/Vector Generation</a></li>
+<li><a href="../categories/modification-of-signal-vector.html">Modification of Signal/Vector</a></li>
+<li><a href="../categories/computation-functions.html">Computation Functions</a></li>
+<li><a href="../categories/math-functions.html">Math Functions</a></li>
+<li><a href="../categories/time-sequence-functions.html">Time-Sequence Functions</a></li>
+<li><a href="../categories/audio-playback-functions.html">Audio Playback Functions</a></li>
+<li><a href="../categories/graphic-functions.html">Graphic Functions</a></li>
+<li><a href="../categories/logical-functions.html">Logical Functions</a></li>
+<li><a href="../categories/file-handling-functions.html">File Handling Functions</a></li>
+<li><a href="../categories/miscellaneous-functions.html">Miscellaneous Functions</a></li>
+</ul>
+<h2>User-Defined Functions (UDFs)</h2>
+<ul>
+<li><a href="../topics/what-is-udf.html">What Is UDF</a></li>
+<li><a href="../topics/udf-debug-window.html">Debugging UDFs</a></li>
+</ul>
+<h2>Other Topics</h2>
+<ul>
+<li><a href="../topics/pseudo-variables.html">Pseudo Variables</a></li>
+<li><a href="../topics/graphics.html">Graphics and Handles</a></li>
+<li><a href="../topics/recording-callbacks.html">Recording Callbacks</a></li>
+</ul>
+<h2>Built-in Functions</h2>
+<ul>
+<li><a href="index.html">Built-in Functions</a></li>
+</ul>
+
+      </div>
+    </aside>
+    <main class="content">
+      
+      <h1>Built-in Function Migration Mismatches</h1>
+<p>This file lists places where the current built-in registry and the legacy help source do not line up cleanly.</p>
+<h2>Suggested Rename Matches</h2>
+<ul>
+<li><code>dtype</code> in legacy help likely maps to current <code>otype</code>.</li>
+<li><code>envelope</code> in legacy help likely maps to current <code>envlope</code>.</li>
+<li><code>std</code> in legacy help likely maps to current <code>stdev</code>.</li>
+</ul>
+<h2>Current Built-ins Missing Legacy Help Source</h2>
+<ul>
+<li><code>_max</code></li>
+<li><code>_mean</code></li>
+<li><code>_min</code></li>
+<li><code>_stdev</code></li>
+<li><code>_sum</code></li>
+<li><code>bps</code></li>
+<li><code>envlope</code></li>
+<li><code>error</code></li>
+<li><code>face</code></li>
+<li><code>fget</code></li>
+<li><code>filepointer</code></li>
+<li><code>group</code></li>
+<li><code>json</code></li>
+<li><code>members</code></li>
+<li><code>otype</code></li>
+<li><code>printf</code></li>
+<li><code>record</code></li>
+<li><code>rend</code></li>
+<li><code>resample</code></li>
+<li><code>rmsall</code></li>
+<li><code>setnextchan</code></li>
+<li><code>stdev</code></li>
+<li><code>test</code></li>
+<li><code>ungroup</code></li>
+<li><code>warning</code></li>
+</ul>
+<h2>Legacy Help Entries Not In Current Built-in Registry</h2>
+<ul>
+<li><code>abs</code></li>
+<li><code>acos</code></li>
+<li><code>angle</code></li>
+<li><code>asin</code></li>
+<li><code>atan</code></li>
+<li><code>bsf</code></li>
+<li><code>ceil</code></li>
+<li><code>conj</code></li>
+<li><code>contig</code></li>
+<li><code>cos</code></li>
+<li><code>dtype</code> -&gt; possible current name <code>otype</code></li>
+<li><code>envelope</code> -&gt; possible current name <code>envlope</code></li>
+<li><code>exp</code></li>
+<li><code>fdelete</code></li>
+<li><code>fix</code></li>
+<li><code>floor</code></li>
+<li><code>fm</code></li>
+<li><code>head</code></li>
+<li><code>how to make help files</code></li>
+<li><code>imag</code></li>
+<li><code>input</code></li>
+<li><code>inputdlg</code></li>
+<li><code>interp</code></li>
+<li><code>isaudioat</code></li>
+<li><code>isnull</code></li>
+<li><code>log</code></li>
+<li><code>log10</code></li>
+<li><code>movespec</code></li>
+<li><code>msgbox</code></li>
+<li><code>nullin</code></li>
+<li><code>qstop</code></li>
+<li><code>real</code></li>
+<li><code>replicate</code></li>
+<li><code>round</code></li>
+<li><code>setfs</code></li>
+<li><code>sign</code></li>
+<li><code>sin</code></li>
+<li><code>sqrt</code></li>
+<li><code>status</code></li>
+<li><code>std</code> -&gt; possible current name <code>stdev</code></li>
+<li><code>tan</code></li>
+</ul>
+<h2>Pages With Signature Mismatches</h2>
+<ul>
+<li><code>and</code>: legacy inputs <code>b1, b2</code> vs current metadata <code>array</code></li>
+<li><code>atleast</code>: legacy inputs <code>x, limit</code> vs current metadata <code>array1, array2</code></li>
+<li><code>atmost</code>: legacy inputs <code>x, limit</code> vs current metadata <code>array1, array2</code></li>
+<li><code>audio</code>: legacy inputs <code>x</code> vs current metadata <code>vector/matrix</code></li>
+<li><code>axes</code>: legacy inputs <code>h_or_pos</code> vs current metadata <code>handle_or_pos</code></li>
+<li><code>begint</code>: legacy inputs <code>x</code> vs current metadata <code>arrray</code></li>
+<li><code>blackman</code>: legacy inputs <code>x, alpha</code> vs current metadata <code>audio_obj, window parameter</code></li>
+<li><code>bpf</code>: legacy inputs <code>x, fcut1, fcut2, order, type, dBpass, dBstop</code> vs current metadata <code>AttenDB, audio_obj, cut_off_freq, order[, passRipple_dB, type(Butterword[</code></li>
+<li><code>cell</code>: legacy inputs <code>n</code> vs current metadata <code>output_size</code></li>
+<li><code>clear</code>: legacy inputs <code>x</code> vs current metadata <code>object</code></li>
+<li><code>conv</code>: legacy inputs <code>x, y</code> vs current metadata <code>signal1, signal2</code></li>
+<li><code>cumsum</code>: legacy inputs <code>x</code> vs current metadata <code>array or signal</code></li>
+<li><code>dc</code>: legacy inputs <code>duration</code> vs current metadata <code>dur</code></li>
+<li><code>diff</code>: legacy inputs <code>x, n</code> vs current metadata <code>array or signal, n-th diff</code></li>
+<li><code>dir</code>: legacy inputs <code>s</code> vs current metadata <code>filename</code></li>
+<li><code>dur</code>: legacy inputs <code>x</code> vs current metadata <code>arrray</code></li>
+<li><code>endt</code>: legacy inputs <code>x</code> vs current metadata <code>arrray</code></li>
+<li><code>erase</code>: legacy inputs <code>obj, field_name</code> vs current metadata <code>prop_name, struct_object</code></li>
+<li><code>eval</code>: legacy inputs <code>expression</code> vs current metadata <code>expression or commands</code></li>
+<li><code>fclose</code>: legacy inputs <code>file_id</code> vs current metadata <code>FILE_ID</code></li>
+<li><code>fft</code>: legacy inputs <code>x, n</code> vs current metadata <code>signal, size</code></li>
+<li><code>figure</code>: legacy inputs <code>h_or_pos</code> vs current metadata <code>handle_or_pos_or_name</code></li>
+<li><code>filt</code>: legacy inputs <code>x, num, den[, initial[</code> vs current metadata <code>audio_obj, denominator_array, initial_condition_array, numerator_array</code></li>
+<li><code>filtfilt</code>: legacy inputs <code>x, num, den</code> vs current metadata <code>audio_obj, denominator_array, initial_condition_array, numerator_array</code></li>
+<li><code>fprintf</code>: legacy inputs <code>file, format, ...</code> vs current metadata <code>FILE_ID, string format</code></li>
+<li><code>fread</code>: legacy inputs <code>file_id, precision, additionalstr</code> vs current metadata <code>FILE_ID, number of items to read, precision</code></li>
+<li><code>fwrite</code>: legacy inputs <code>file_id, x, precision</code> vs current metadata <code>FILE_ID, additional_arg, object, precision</code></li>
+<li><code>gnoise</code>: legacy inputs <code>duration</code> vs current metadata <code>dur</code></li>
+<li><code>hamming</code>: legacy inputs <code>x</code> vs current metadata <code>audio_obj</code></li>
+<li><code>hann</code>: legacy inputs <code>x</code> vs current metadata <code>audio_obj, window parameter</code></li>
+<li><code>hilbert</code>: legacy inputs <code>x</code> vs current metadata <code>audio obj</code></li>
+<li><code>hpf</code>: legacy inputs <code>x, fcut, order, type, dBpass, dBstop</code> vs current metadata <code>AttenDB, audio_obj, cut_off_freq, order[, passRipple_dB, type(Butterword[</code></li>
+<li><code>ifft</code>: legacy inputs <code>cx</code> vs current metadata <code>FFT_result, size</code></li>
+<li><code>irand</code>: legacy inputs <code>n</code> vs current metadata <code>range_from_1_to_</code></li>
+<li><code>isaudio</code>: legacy inputs <code>x</code> vs current metadata <code>object</code></li>
+<li><code>isbool</code>: legacy inputs <code>x</code> vs current metadata <code>object</code></li>
+<li><code>iscell</code>: legacy inputs <code>x</code> vs current metadata <code>object</code></li>
+<li><code>isclass</code>: legacy inputs <code>x</code> vs current metadata <code>object</code></li>
+<li><code>isempty</code>: legacy inputs <code>x</code> vs current metadata <code>object</code></li>
+<li><code>ismember</code>: legacy inputs <code>obj, name</code> vs current metadata <code>prop_name, struct_object</code></li>
+<li><code>issame</code>: legacy inputs <code>x, y</code> vs current metadata <code>object</code></li>
+<li><code>isstereo</code>: legacy inputs <code>x</code> vs current metadata <code>object</code></li>
+<li><code>isstring</code>: legacy inputs <code>x</code> vs current metadata <code>object</code></li>
+<li><code>istseq</code>: legacy inputs <code>x</code> vs current metadata <code>object</code></li>
+<li><code>isvector</code>: legacy inputs <code>x</code> vs current metadata <code>object</code></li>
+<li><code>left</code>: legacy inputs <code>x</code> vs current metadata <code>audio_obj</code></li>
+<li><code>length</code>: legacy inputs <code>x</code> vs current metadata <code>arrray/signal/string</code></li>
+<li><code>line</code>: legacy inputs <code>handle, x, y</code> vs current metadata <code>target_handle, x, y</code></li>
+<li><code>lpf</code>: legacy inputs <code>x, fcut, order, type, dBpass, dBstop</code> vs current metadata <code>AttenDB, audio_obj, cut_off_freq, order[, passRipple_dB, type(Butterword[</code></li>
+<li><code>matrix</code>: legacy inputs <code>x, m</code> vs current metadata <code>array, overlap</code></li>
+<li><code>max</code>: legacy inputs <code>x1, x2, ...</code> vs current metadata <code>arrray</code></li>
+<li><code>mean</code>: legacy inputs <code>x</code> vs current metadata <code>arrray</code></li>
+<li><code>min</code>: legacy inputs <code>x1, x2, ...</code> vs current metadata <code>arrray</code></li>
+<li><code>mod</code>: legacy inputs <code>x, div</code> vs current metadata <code>value_or_array</code></li>
+<li><code>noise</code>: legacy inputs <code>duration</code> vs current metadata <code>dur</code></li>
+<li><code>ones</code>: legacy inputs <code>n</code> vs current metadata <code>length</code></li>
+<li><code>or</code>: legacy inputs <code>b1, b2</code> vs current metadata <code>array</code></li>
+<li><code>pause</code>: legacy inputs <code>h</code> vs current metadata <code>(none)</code></li>
+<li><code>pitchscale</code>: legacy inputs <code>x, factor</code> vs current metadata <code>audio_obj, factor</code></li>
+<li><code>play</code>: legacy inputs <code>handle, x, repeat, devID</code> vs current metadata <code>audio_or_handle, audio_or_repeat, repeat</code></li>
+<li><code>plot</code>: legacy inputs <code>handle, x, y, opt</code> vs current metadata <code>style, target_handle, x, y_or_style</code></li>
+<li><code>pow</code>: legacy inputs <code>x, y</code> vs current metadata <code>value_or_array</code></li>
+<li><code>ramp</code>: legacy inputs <code>x, dur_ramp</code> vs current metadata <code>audio_obj, ramp_dur</code></li>
+<li><code>rand</code>: legacy inputs <code>sz</code> vs current metadata <code>output_size</code></li>
+<li><code>randperm</code>: legacy inputs <code>n</code> vs current metadata <code>range_from_1_to_</code></li>
+<li><code>repaint</code>: legacy inputs <code>handle</code> vs current metadata <code>object</code></li>
+<li><code>respeed</code>: legacy inputs <code>x, factor</code> vs current metadata <code>audio_obj, factor</code></li>
+<li><code>resume</code>: legacy inputs <code>h</code> vs current metadata <code>(none)</code></li>
+<li><code>right</code>: legacy inputs <code>x</code> vs current metadata <code>audio_obj</code></li>
+<li><code>rms</code>: legacy inputs <code>x</code> vs current metadata <code>arrray</code></li>
+<li><code>sam</code>: legacy inputs <code>x, rate, depth, phase</code> vs current metadata <code>SAM_rate(Hz), audio_obj, depth, initial phase</code></li>
+<li><code>silence</code>: legacy inputs <code>duration</code> vs current metadata <code>dur</code></li>
+<li><code>size</code>: legacy inputs <code>x</code> vs current metadata <code>arrray/signal/string</code></li>
+<li><code>sort</code>: legacy inputs <code>x, order</code> vs current metadata <code>array</code></li>
+<li><code>sprintf</code>: legacy inputs <code>format, ...</code> vs current metadata <code>string format</code></li>
+<li><code>squeeze</code>: legacy inputs <code>x</code> vs current metadata <code>audio_obj</code></li>
+<li><code>stop</code>: legacy inputs <code>h</code> vs current metadata <code>(none)</code></li>
+<li><code>str2num</code>: legacy inputs <code>str</code> vs current metadata <code>string</code></li>
+<li><code>sum</code>: legacy inputs <code>x</code> vs current metadata <code>arrray</code></li>
+<li><code>text</code>: legacy inputs <code>h, pos_x, pos_y, text</code> vs current metadata <code>string, target_handle, x, y</code></li>
+<li><code>timestretch</code>: legacy inputs <code>x, factor</code> vs current metadata <code>audio_obj, factor</code></li>
+<li><code>tone</code>: legacy inputs <code>freq, duration, phase</code> vs current metadata <code>dur, f, phase</code></li>
+<li><code>tsq_gettimes</code>: legacy inputs <code>x</code> vs current metadata <code>tseq</code></li>
+<li><code>tsq_getvalues</code>: legacy inputs <code>x</code> vs current metadata <code>tseq</code></li>
+<li><code>tsq_isrel</code>: legacy inputs <code>x</code> vs current metadata <code>tseq</code></li>
+<li><code>tsq_settimes</code>: legacy inputs <code>x, time_points</code> vs current metadata <code>object to set, tseq</code></li>
+<li><code>tsq_setvalues</code>: legacy inputs <code>x, data</code> vs current metadata <code>object to set, tseq</code></li>
+<li><code>vector</code>: legacy inputs <code>x</code> vs current metadata <code>audio_obj</code></li>
+<li><code>wave</code>: legacy inputs <code>filename</code> vs current metadata <code>end_time, filename, start_time</code></li>
+<li><code>wavwrite</code>: legacy inputs <code>x, filename, opt</code> vs current metadata <code>audio_signal, filename, option</code></li>
+<li><code>write</code>: legacy inputs <code>x, filename</code> vs current metadata <code>filename, object, option</code></li>
+<li><code>zeros</code>: legacy inputs <code>n</code> vs current metadata <code>length</code></li>
+</ul>
+
+    </main>
+  </div>
+</body>
+</html>

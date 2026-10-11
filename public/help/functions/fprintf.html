@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fprintf | AUXLAB Help</title>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-title" href="../index.html">AUXLAB Help</a>
+      <nav class="site-links">
+        <a href="../toc.html">TOC</a>
+      </nav>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar__inner">
+        <h1>AUXLAB Help TOC</h1>
+<h2>Introduction</h2>
+<ul>
+<li><a href="../topics/introduction.html">Introduction</a></li>
+<li><a href="../topics/credits.html">Credits</a></li>
+</ul>
+<h2>Getting Started</h2>
+<ul>
+<li><a href="../topics/syntax-basics.html">Syntax Basics</a></li>
+<li><a href="../topics/vectors.html">Vectors</a></li>
+<li><a href="../topics/matrices.html">Matrices</a></li>
+</ul>
+<h2>Data Types</h2>
+<ul>
+<li><a href="../topics/data-types.html">Data Types</a></li>
+<li><a href="../topics/time-sequence.html">Time Sequence</a></li>
+</ul>
+<h2>Operators</h2>
+<ul>
+<li><a href="../topics/operators.html">Operators Overview</a></li>
+<li><a href="../operators/catalog.html">Operator Catalog</a></li>
+</ul>
+<h2>Compound Operators</h2>
+<ul>
+<li><a href="../topics/compound-operators.html">Compound Operators Overview</a></li>
+<li><a href="../operators/compound-operator-catalog.html">Compound Operator Catalog</a></li>
+</ul>
+<h2>Loops and Conditionals</h2>
+<ul>
+<li><a href="../topics/loops-and-conditionals.html">Loops and Conditionals</a></li>
+<li><a href="../control-flow/if.html">if</a></li>
+<li><a href="../control-flow/for.html">for</a></li>
+<li><a href="../control-flow/while.html">while</a></li>
+<li><a href="../control-flow/switch.html">switch</a></li>
+<li><a href="../control-flow/break.html">break</a></li>
+<li><a href="../control-flow/continue.html">continue</a></li>
+</ul>
+<h2>Function Categories</h2>
+<ul>
+<li><a href="../categories/signal-vector-generation.html">Signal/Vector Generation</a></li>
+<li><a href="../categories/modification-of-signal-vector.html">Modification of Signal/Vector</a></li>
+<li><a href="../categories/computation-functions.html">Computation Functions</a></li>
+<li><a href="../categories/math-functions.html">Math Functions</a></li>
+<li><a href="../categories/time-sequence-functions.html">Time-Sequence Functions</a></li>
+<li><a href="../categories/audio-playback-functions.html">Audio Playback Functions</a></li>
+<li><a href="../categories/graphic-functions.html">Graphic Functions</a></li>
+<li><a href="../categories/logical-functions.html">Logical Functions</a></li>
+<li><a href="../categories/file-handling-functions.html">File Handling Functions</a></li>
+<li><a href="../categories/miscellaneous-functions.html">Miscellaneous Functions</a></li>
+</ul>
+<h2>User-Defined Functions (UDFs)</h2>
+<ul>
+<li><a href="../topics/what-is-udf.html">What Is UDF</a></li>
+<li><a href="../topics/udf-debug-window.html">Debugging UDFs</a></li>
+</ul>
+<h2>Other Topics</h2>
+<ul>
+<li><a href="../topics/pseudo-variables.html">Pseudo Variables</a></li>
+<li><a href="../topics/graphics.html">Graphics and Handles</a></li>
+<li><a href="../topics/recording-callbacks.html">Recording Callbacks</a></li>
+</ul>
+<h2>Built-in Functions</h2>
+<ul>
+<li><a href="index.html">Built-in Functions</a></li>
+</ul>
+
+      </div>
+    </aside>
+    <main class="content">
+      
+      <h1><code>fprintf</code></h1>
+<p>Write formatted data to a file</p>
+<h2>Syntax</h2>
+<pre><code class="language-aux">y = fprintf ( file,format,... )
+y = file.fprintf ( format,... )
+</code></pre>
+<h2>Inputs</h2>
+<table><thead><tr><th>Argument</th><th>Type</th><th>Description</th><th>Unit</th></tr></thead><tbody><tr><td><code>file</code></td><td>text or scalar</td><td>file name string or file identifier</td><td>n/a</td></tr><tr><td><code>format</code></td><td>text</td><td>Formatted text to write to the file, following the same convention as in C language.</td><td>-</td></tr><tr><td><code>...</code></td><td>...</td><td>n/a</td><td>-</td></tr></tbody></table>
+<h2>Outputs / Return Value</h2>
+<ul>
+<li><code>y</code>: <code>y</code> is the number of characters written. If an error occurs, <code>y</code> is negative and one of the following:
+-1: fopen error
+-2: invalid file identifier
+-3: fwrite error
+-4: fclose error
+-999: Unknown error</li>
+</ul>
+<h2>Notes</h2>
+<ul>
+<li>if <code>file</code> is zero, the content is sent to the console output.</li>
+<li><code>file</code> can be either a text of the file name (if an extension is not specified, .txt is added by default) or a file identifier, which is the output of fopen</li>
+<li>When the file name is specified for <code>file</code>, fprintf opens the file with the mode &quot;at,&quot; meaning that the content will be appended to the existing content in the file, writes the content as specified, and closes the file.</li>
+<li>If a file identifier is used for <code>file</code>, fprintf writes the content to the file stream opened by a prior call to fopen.</li>
+</ul>
+<h2>Examples</h2>
+<pre><code class="language-aux">To open the file (if file is not found, create one) and write an integer val at the end of the file log.txt; if the file is not found, create one:
+  AUX&gt; fprintf(&quot;log.txt&quot;,&quot;%%d\n&quot;, val)
+</code></pre>
+<pre><code class="language-aux">Integers from 1 through 10 are summed consecutively. To create a file val to the file log.txt, and write each integer and the cumulative sum:
+ AUX&gt; sum=0; fd=fopen(&quot;log.txt&quot;,&quot;wt); for k=1:10, sum += k; fprintf(fd,&quot;%%d %%d\n&quot;, k, sum); end, fclose(fd)
+</code></pre>
+<pre><code class="language-aux">To make a formatted string output and show it on the console (this is useful inside a UDF):
+ AUX&gt; fprintf(0,&quot;%%d\n&quot;, val)
+</code></pre>
+<h2>See Also</h2>
+<ul>
+<li><a href="fopen.html">fopen</a></li>
+<li><a href="fclose.html">fclose</a></li>
+<li><a href="sprintf.html">sprintf</a></li>
+</ul>
+<h2>Review Status</h2>
+<ul>
+<li>Legacy parameter naming does not exactly match current engine metadata and should be reviewed manually.</li>
+</ul>
+
+    </main>
+  </div>
+</body>
+</html>

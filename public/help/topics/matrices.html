@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matrices | AUXLAB Help</title>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-title" href="../index.html">AUXLAB Help</a>
+      <nav class="site-links">
+        <a href="../toc.html">TOC</a>
+      </nav>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar__inner">
+        <h1>AUXLAB Help TOC</h1>
+<h2>Introduction</h2>
+<ul>
+<li><a href="introduction.html">Introduction</a></li>
+<li><a href="credits.html">Credits</a></li>
+</ul>
+<h2>Getting Started</h2>
+<ul>
+<li><a href="syntax-basics.html">Syntax Basics</a></li>
+<li><a href="vectors.html">Vectors</a></li>
+<li><a href="matrices.html">Matrices</a></li>
+</ul>
+<h2>Data Types</h2>
+<ul>
+<li><a href="data-types.html">Data Types</a></li>
+<li><a href="time-sequence.html">Time Sequence</a></li>
+</ul>
+<h2>Operators</h2>
+<ul>
+<li><a href="operators.html">Operators Overview</a></li>
+<li><a href="../operators/catalog.html">Operator Catalog</a></li>
+</ul>
+<h2>Compound Operators</h2>
+<ul>
+<li><a href="compound-operators.html">Compound Operators Overview</a></li>
+<li><a href="../operators/compound-operator-catalog.html">Compound Operator Catalog</a></li>
+</ul>
+<h2>Loops and Conditionals</h2>
+<ul>
+<li><a href="loops-and-conditionals.html">Loops and Conditionals</a></li>
+<li><a href="../control-flow/if.html">if</a></li>
+<li><a href="../control-flow/for.html">for</a></li>
+<li><a href="../control-flow/while.html">while</a></li>
+<li><a href="../control-flow/switch.html">switch</a></li>
+<li><a href="../control-flow/break.html">break</a></li>
+<li><a href="../control-flow/continue.html">continue</a></li>
+</ul>
+<h2>Function Categories</h2>
+<ul>
+<li><a href="../categories/signal-vector-generation.html">Signal/Vector Generation</a></li>
+<li><a href="../categories/modification-of-signal-vector.html">Modification of Signal/Vector</a></li>
+<li><a href="../categories/computation-functions.html">Computation Functions</a></li>
+<li><a href="../categories/math-functions.html">Math Functions</a></li>
+<li><a href="../categories/time-sequence-functions.html">Time-Sequence Functions</a></li>
+<li><a href="../categories/audio-playback-functions.html">Audio Playback Functions</a></li>
+<li><a href="../categories/graphic-functions.html">Graphic Functions</a></li>
+<li><a href="../categories/logical-functions.html">Logical Functions</a></li>
+<li><a href="../categories/file-handling-functions.html">File Handling Functions</a></li>
+<li><a href="../categories/miscellaneous-functions.html">Miscellaneous Functions</a></li>
+</ul>
+<h2>User-Defined Functions (UDFs)</h2>
+<ul>
+<li><a href="what-is-udf.html">What Is UDF</a></li>
+<li><a href="udf-debug-window.html">Debugging UDFs</a></li>
+</ul>
+<h2>Other Topics</h2>
+<ul>
+<li><a href="pseudo-variables.html">Pseudo Variables</a></li>
+<li><a href="graphics.html">Graphics and Handles</a></li>
+<li><a href="recording-callbacks.html">Recording Callbacks</a></li>
+</ul>
+<h2>Built-in Functions</h2>
+<ul>
+<li><a href="../functions/index.html">Built-in Functions</a></li>
+</ul>
+
+      </div>
+    </aside>
+    <main class="content">
+      
+      <h1>Matrices</h1>
+<p>Matrices in AUXLAB follow the same general style as vectors, with row-wise storage and matrix-aware indexing rules.</p>
+<h2>Arithmetic With Scalars And Matrices</h2>
+<p>A scalar can be added to every element of a matrix.</p>
+<pre><code class="language-text">AUX&gt; [3 4; 4 1] + 10
+ans =
+13 14
+14 11
+</code></pre>
+<ul>
+<li>To add one matrix to another, both must have the same row count. The operation then becomes a vector operation for each row.</li>
+</ul>
+<p><img src="../assets/getting-started/matrix3.PNG" alt="Matrix addition example 1" /></p>
+<pre><code class="language-text">AUX&gt; [1 2; 3 4]+[.1 .2; .3 .4]
+ans =
+1.1 2.2
+3.3 4.4
+</code></pre>
+<ul>
+<li>Two operands may have different column counts, in which case the operation follows the vector rules row by row.</li>
+</ul>
+<p><img src="../assets/getting-started/matrix4.PNG" alt="Matrix addition example 2" /></p>
+<pre><code class="language-text">AUX&gt; (1:6).matrix(2)+[1 6; 10 10]
+ans =
+2 8 3
+14 15 6
+</code></pre>
+<ul>
+<li>If one operand is a column vector, it is applied row-wise.</li>
+</ul>
+<p><img src="../assets/getting-started/matrix5.PNG" alt="Matrix addition example 3" /></p>
+<pre><code class="language-text">AUX&gt; (1:12).matrix(3)+[10 -6 0]'
+ans =
+11 12 13 14
+-1 0 1 2
+9 10 11 12
+</code></pre>
+<h2>Matrix Indexing</h2>
+<ul>
+<li>Indexing a matrix takes two values, row and column indices, separated by a comma.</li>
+<li>The colon operator can represent consecutive numbers, and a vector can also be used as an index.</li>
+</ul>
+<p><img src="../assets/getting-started/matrix1p.png" alt="Matrix indexing example" /></p>
+<pre><code class="language-text">AUX&gt; a(1,2) = 8;
+AUX&gt; a
+a = 1 8 3
+0 1 -1
+</code></pre>
+<ul>
+<li>If a matrix is indexed with only one value, it uses serialized indexing.</li>
+<li>AUXLAB stores matrix data row-wise.</li>
+<li>In the older help example, the serialized order is shown below.</li>
+</ul>
+<p><img src="../assets/getting-started/matrix6.PNG" alt="Serialized matrix indexing" /></p>
+<ul>
+<li>The indexing keyword <code>end</code> refers to row count, column count, or total element count depending on where it appears.</li>
+</ul>
+<pre><code class="language-text">a(end,1) // end means 2
+a(1,end) // end means 3
+a(end)   // end means 6
+</code></pre>
+<h2>Replacement Rules</h2>
+<ul>
+<li>Replacement of matrix elements follows the same general principles as vector indexing.</li>
+<li>If the right-hand side is a scalar, that scalar can be applied over the targeted matrix region.</li>
+<li>If the right-hand side is a column vector, its values can be applied row by row.</li>
+</ul>
+<pre><code class="language-text">AUX&gt; a(1,end) = [7 6]   // Invalid! LHS is 2x1, RHS is 1x2
+AUX&gt; a(1,end) = [7 6]'  // There you go!
+</code></pre>
+<ul>
+<li>If the target elements are not described by simple row/column indexing, serialized indexing can be used.</li>
+</ul>
+<pre><code class="language-text">AUX&gt; a([2 4]) = rand(2) // rand(2) generates a 2-element vector of random numbers
+AUX&gt; a
+a =
+1 0.2736 3
+0.8461 1 -1
+</code></pre>
+<h2>Compound Assignment And Conditional Indexing</h2>
+<p>Compound operators and conditional indexing can be combined for concise matrix manipulations.</p>
+<pre><code class="language-text">AUX&gt; x=rand(100).matrix(10);
+AUX&gt; x((1:end)%2==0,:) *= 10;
+AUX&gt; x(:,[2 5 7]) *= -1;
+AUX&gt; x*=100; x=x.round; x/=100 // to round up to third decimal place
+</code></pre>
+<p>Current source basis:</p>
+<ul>
+<li><code>matrices.html</code></li>
+</ul>
+
+    </main>
+  </div>
+</body>
+</html>

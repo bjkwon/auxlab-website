@@ -1,0 +1,64 @@
+.white {
+    color: white;
+}
+
+.grey {
+    color: rgb(150, 150, 150);
+}
+
+.page-header {
+    border-bottom: 3px solid rgba(40, 102, 182, .8);
+    margin-top: -1em;
+}
+
+.page-header h1 {
+    margin-left: 1em;
+    font-size: 3em;
+    font-weight: bold;
+}
+
+.page-header small {
+    color: #75B1FF;
+}
+
+ul.list-group li.lead {
+    padding-top: 1em;
+    padding-bottom: 1.5em;
+}
+
+ul.list-group li.lead strong {
+    font-size: 2em;
+}
+
+li.list-group-item.todo {
+    font-size: 16px;
+    padding-bottom: 1.5em;
+    padding-top: 1.5em;
+}
+
+li span.todo-item {
+    padding-left: 1em;
+}
+
+li.list-group-item div.pull-right {
+    text-align: right;
+}
+
+ul.no-decoration {
+    list-style: none;
+}
+
+span.label.large {
+    font-size: 1.5em;
+}
+
+span.label.lift {
+    position: relative;
+    top: -.3em;
+}
+
+h3,
+h4,
+h5 {
+    font-weight: bold;
+}
